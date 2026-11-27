@@ -9,76 +9,38 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'Segoe UI', Tahoma, sans-serif;
-    background: linear-gradient(135deg, #e3f2fd 0%, #f5f7fa 100%);
-    min-height: 100vh;
-    padding: 20px;
-    color: #333;
-  }
-  .container {
-    max-width: 1200px;
-    margin: 0 auto;
-    background: #fff;
-    border-radius: 16px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
-    overflow: hidden;
-  }
-  header {
-    background: linear-gradient(135deg, #0a2540 0%, #1e3c72 50%, #2a5298 100%);
-    color: #fff;
-    padding: 35px 30px;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-  header::before {
-    content: '';
-    position: absolute;
-    top: -50%; right: -50%;
-    width: 200%; height: 200%;
-    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
-    animation: shimmer 4s infinite linear;
-  }
-  @keyframes shimmer { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  body { font-family: 'Segoe UI', Tahoma, sans-serif; background: linear-gradient(135deg, #e3f2fd 0%, #f5f7fa 100%); min-height: 100vh; padding: 20px; color: #333; }
+  .container { max-width: 1200px; margin: 0 auto; background: #fff; border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,0.15); overflow: hidden; }
+  header { background: linear-gradient(135deg, #0a2540 0%, #1e3c72 50%, #2a5298 100%); color: #fff; padding: 35px 30px; text-align: center; position: relative; overflow: hidden; }
   header h1 { font-size: 32px; margin-bottom: 8px; position: relative; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
   header p { opacity: 0.9; font-size: 16px; position: relative; font-weight: 300; }
   .heart-icon { color: #87CEEB; animation: heartbeat 1.5s ease-in-out infinite; display: inline-block; }
-  @keyframes heartbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
-
+  @keyframes heartbeat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.15); } }
   .tabs { display: flex; background: #f4f6f9; border-bottom: 2px solid #e1e5eb; overflow-x: auto; }
-  .tab { flex: 1; min-width: 150px; padding: 15px 20px; cursor: pointer; text-align: center; font-weight: 600; color: #666; border-bottom: 3px solid transparent; transition: all 0.3s; font-size: 14px; }
+  .tab { flex: 1; min-width: 150px; padding: 15px 20px; cursor: pointer; text-align: center; font-weight: 600; color: #666; border-bottom: 3px solid transparent; transition: all .3s; font-size: 14px; }
   .tab:hover { background: #e9eef5; color: #2a5298; }
   .tab.active { color: #2a5298; border-bottom-color: #2a5298; background: #fff; }
-
   .tab-content { display: none; padding: 30px; }
-  .tab-content.active { display: block; animation: fadeIn 0.4s; }
+  .tab-content.active { display: block; animation: fadeIn .4s; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
   .form-section { margin-bottom: 25px; }
   .form-section h3 { color: #1e3c72; margin-bottom: 15px; padding-bottom: 8px; border-bottom: 2px solid #e1e5eb; font-size: 18px; }
   .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
   .form-group { display: flex; flex-direction: column; }
   label { font-weight: 600; margin-bottom: 6px; color: #444; font-size: 13px; }
   label .required { color: #e74c3c; }
-  input, select, textarea { padding: 10px 12px; border: 1px solid #ccd3dc; border-radius: 8px; font-size: 14px; transition: border 0.2s, box-shadow 0.2s; font-family: inherit; background: #fff; }
-  input:focus, select:focus, textarea:focus { outline: none; border-color: #2a5298; box-shadow: 0 0 0 3px rgba(42,82,152,0.15); }
+  input, select, textarea { padding: 10px 12px; border: 1px solid #ccd3dc; border-radius: 8px; font-size: 14px; font-family: inherit; background: #fff; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: #2a5298; box-shadow: 0 0 0 3px rgba(42,82,152,.15); }
   select:disabled { background: #f0f2f5; color: #999; cursor: not-allowed; }
-
-  .btn { padding: 11px 22px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 14px; transition: all 0.25s; display: inline-flex; align-items: center; gap: 6px; }
-  .btn-primary { background: linear-gradient(135deg, #1e3c72, #2a5298); color: #fff; }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(42,82,152,0.3); }
-  .btn-success { background: linear-gradient(135deg, #27ae60, #229954); color: #fff; }
-  .btn-success:hover { transform: translateY(-2px); }
-  .btn-danger { background: linear-gradient(135deg, #e74c3c, #c0392b); color: #fff; }
-  .btn-danger:hover { transform: translateY(-2px); }
-  .btn-warning { background: linear-gradient(135deg, #f39c12, #d68910); color: #fff; }
-  .btn-warning:hover { transform: translateY(-2px); }
-  .btn-pdf { background: linear-gradient(135deg, #c0392b, #a93226); color: #fff; }
-  .btn-pdf:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(192,57,43,0.3); }
-
-  table { width: 100%; border-collapse: collapse; margin-top: 15px; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-  th { background: linear-gradient(135deg, #1e3c72, #2a5298); color: #fff; padding: 12px; text-align: left; font-size: 13px; }
+  .btn { padding: 11px 22px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 14px; transition: all .25s; display: inline-flex; align-items: center; gap: 6px; }
+  .btn-primary { background: linear-gradient(135deg,#1e3c72,#2a5298); color: #fff; }
+  .btn-success { background: linear-gradient(135deg,#27ae60,#229954); color: #fff; }
+  .btn-danger { background: linear-gradient(135deg,#e74c3c,#c0392b); color: #fff; }
+  .btn-warning { background: linear-gradient(135deg,#f39c12,#d68910); color: #fff; }
+  .btn-pdf { background: linear-gradient(135deg,#c0392b,#a93226); color: #fff; }
+  .btn:hover { transform: translateY(-2px); }
+  table { width: 100%; border-collapse: collapse; margin-top: 15px; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  th { background: linear-gradient(135deg,#1e3c72,#2a5298); color: #fff; padding: 12px; text-align: left; font-size: 13px; }
   td { padding: 11px 12px; border-bottom: 1px solid #eef1f5; font-size: 14px; }
   tr:hover { background: #f8fafc; }
   .badge { display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
@@ -87,77 +49,58 @@
   .badge-danger { background: #f8d7da; color: #721c24; }
   .badge-info { background: #d1ecf1; color: #0c5460; }
   .badge-primary { background: #d6e4f5; color: #1e3c72; }
-
-  .traffic-light { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 6px; vertical-align: middle; box-shadow: 0 0 4px rgba(0,0,0,0.2); }
-  .traffic-red { background: #e74c3c; }
-  .traffic-orange { background: #f39c12; }
-  .traffic-green { background: #27ae60; }
-
+  .traffic-light { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+  .traffic-red { background: #e74c3c; } .traffic-orange { background: #f39c12; } .traffic-green { background: #27ae60; }
   .matrix-table th, .matrix-table td { text-align: center; }
   .matrix-table td:first-child, .matrix-table th:first-child { text-align: left; }
   .matrix-table select { width: 100%; }
   .total-row { background: #f0f4f9 !important; font-weight: 700; }
-
   .scale-reference { background: #f8fafc; border-left: 4px solid #2a5298; padding: 15px 20px; border-radius: 6px; margin-bottom: 20px; font-size: 13px; }
   .scale-reference h4 { color: #2a5298; margin-bottom: 10px; }
-  .scale-reference ul { list-style: none; padding-left: 0; }
+  .scale-reference ul { list-style: none; }
   .scale-reference li { padding: 4px 0; border-bottom: 1px dashed #dde3ea; }
   .scale-reference li:last-child { border-bottom: none; }
-  .scale-reference strong { color: #2a5298; }
-
-  .podium { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 20px 0; }
-  .podium-card { background: linear-gradient(135deg, #fff, #f8fafc); border-radius: 12px; padding: 25px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border: 2px solid transparent; transition: transform 0.3s; }
-  .podium-card:hover { transform: translateY(-5px); }
-  .podium-card.gold { border-color: #f1c40f; background: linear-gradient(135deg, #fff9e6, #fff); }
-  .podium-card.silver { border-color: #bdc3c7; background: linear-gradient(135deg, #f8f9fa, #fff); }
-  .podium-card.bronze { border-color: #cd7f32; background: linear-gradient(135deg, #faebd7, #fff); }
-  .podium-card.selected-cand { border-color: #2a5298; box-shadow: 0 0 0 4px rgba(42,82,152,0.2); }
+  .podium { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap: 20px; margin: 20px 0; }
+  .podium-card { background: linear-gradient(135deg,#fff,#f8fafc); border-radius: 12px; padding: 25px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,.08); border: 2px solid transparent; }
+  .podium-card.gold { border-color: #f1c40f; background: linear-gradient(135deg,#fff9e6,#fff); }
+  .podium-card.silver { border-color: #bdc3c7; }
+  .podium-card.bronze { border-color: #cd7f32; }
+  .podium-card.selected-cand { box-shadow: 0 0 0 4px rgba(42,82,152,.2); }
   .medal { font-size: 48px; margin-bottom: 10px; }
   .podium-card h3 { color: #2a5298; margin-bottom: 8px; }
   .podium-score { font-size: 32px; font-weight: 700; margin: 10px 0; }
   .podium-card p { font-size: 13px; color: #666; margin: 4px 0; }
-
-  .chart-container { background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); margin: 20px 0; }
+  .chart-container { background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,.08); margin: 20px 0; }
   .chart-container h3 { color: #2a5298; margin-bottom: 15px; text-align: center; }
   .chart-wrapper { max-width: 550px; margin: 0 auto; }
-
-  .summary-box { background: linear-gradient(135deg, #f0f4f9, #fff); border-radius: 12px; padding: 25px; margin: 20px 0; border-left: 5px solid #2a5298; }
+  .summary-box { background: linear-gradient(135deg,#f0f4f9,#fff); border-radius: 12px; padding: 25px; margin: 20px 0; border-left: 5px solid #2a5298; }
   .summary-box h3 { color: #2a5298; margin-bottom: 15px; }
   .summary-box p { line-height: 1.7; margin-bottom: 10px; color: #444; }
-
   .alert { padding: 15px 20px; border-radius: 8px; margin: 15px 0; font-size: 14px; }
   .alert-info { background: #d1ecf1; color: #0c5460; border-left: 4px solid #17a2b8; }
   .alert-warning { background: #fff3cd; color: #856404; border-left: 4px solid #f39c12; }
   .alert-success { background: #d4edda; color: #155724; border-left: 4px solid #27ae60; }
   .alert-danger { background: #f8d7da; color: #721c24; border-left: 4px solid #e74c3c; }
-
   .empty-state { text-align: center; padding: 40px 20px; color: #888; }
   .empty-state .icon { font-size: 60px; margin-bottom: 15px; }
-
-  .vacancy-badge { background: #27ae60; color: #fff; padding: 6px 14px; border-radius: 20px; font-weight: 700; font-size: 13px; white-space: nowrap; }
+  .vacancy-badge { background: #27ae60; color: #fff; padding: 6px 14px; border-radius: 20px; font-weight: 700; font-size: 13px; }
   .vacancy-badge.zero { background: #e74c3c; }
-  .candidates-badge { background: #2a5298; color: #fff; padding: 6px 14px; border-radius: 20px; font-weight: 700; font-size: 13px; white-space: nowrap; }
-
-  .candidate-list-item { background: #f8fafc; padding: 15px; border-radius: 8px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border-left: 4px solid #2a5298; flex-wrap: wrap; gap: 10px; }
+  .candidates-badge { background: #2a5298; color: #fff; padding: 6px 14px; border-radius: 20px; font-weight: 700; font-size: 13px; }
+  .candidate-list-item { background: #f8fafc; padding: 15px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border-left: 4px solid #2a5298; flex-wrap: wrap; gap: 10px; }
   .candidate-info strong { color: #2a5298; }
   .candidate-info small { color: #777; display: block; margin-top: 3px; }
-
-  .cascade-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-bottom: 20px; background: linear-gradient(135deg, #f0f4f9, #fff); padding: 20px; border-radius: 10px; border: 1px solid #e1e5eb; }
+  .cascade-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap: 15px; margin-bottom: 20px; background: linear-gradient(135deg,#f0f4f9,#fff); padding: 20px; border-radius: 10px; border: 1px solid #e1e5eb; }
   .cascade-step { position: relative; }
   .cascade-step::before { content: attr(data-step); position: absolute; top: -10px; left: 10px; background: #2a5298; color: #fff; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
   .cascade-info { background: #e8f0fb; border-left: 4px solid #2a5298; padding: 12px 16px; border-radius: 6px; margin-bottom: 15px; font-size: 14px; color: #1e3c72; }
-  .cascade-info strong { color: #2a5298; }
-
-  .candidate-selector-box { background: linear-gradient(135deg, #fff9e6, #fff); border: 2px solid #f1c40f; border-radius: 12px; padding: 20px; margin: 20px 0; }
-  .candidate-selector-box h4 { color: #856404; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
-  .candidate-detail-card { background: #fff; border-radius: 10px; padding: 15px; margin-top: 15px; border-left: 4px solid #f1c40f; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; font-size: 13px; }
+  .candidate-selector-box { background: linear-gradient(135deg,#fff9e6,#fff); border: 2px solid #f1c40f; border-radius: 12px; padding: 20px; margin: 20px 0; }
+  .candidate-selector-box h4 { color: #856404; margin-bottom: 12px; }
+  .candidate-detail-card { background: #fff; border-radius: 10px; padding: 15px; margin-top: 15px; border-left: 4px solid #f1c40f; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: 10px; font-size: 13px; }
   .candidate-detail-card div strong { color: #2a5298; display: block; font-size: 11px; text-transform: uppercase; margin-bottom: 3px; }
-
-  details.guia-entrevista { background: #fff; border: 1px solid #e1e5eb; border-radius: 8px; margin-top: 15px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
-  details.guia-entrevista summary { cursor: pointer; font-weight: 600; color: #2a5298; padding: 15px; background: #f8fafc; list-style: none; display: flex; align-items: center; gap: 8px; transition: background 0.2s; }
-  details.guia-entrevista summary:hover { background: #e8f0fb; }
+  details.guia-entrevista { background: #fff; border: 1px solid #e1e5eb; border-radius: 8px; margin-top: 15px; overflow: hidden; }
+  details.guia-entrevista summary { cursor: pointer; font-weight: 600; color: #2a5298; padding: 15px; background: #f8fafc; list-style: none; }
   details.guia-entrevista summary::-webkit-details-marker { display: none; }
-  details.guia-entrevista summary::before { content: '📖'; font-size: 18px; }
+  details.guia-entrevista summary::before { content: '📖 '; }
   details.guia-entrevista[open] summary { border-bottom: 1px solid #e1e5eb; background: #e8f0fb; }
   .guia-content { padding: 20px; font-size: 14px; line-height: 1.6; color: #444; }
   .guia-content h4 { color: #2a5298; margin: 15px 0 8px; font-size: 15px; }
@@ -166,19 +109,7 @@
   .guia-content li { margin-bottom: 6px; }
   .guia-content p { margin-bottom: 10px; }
   .guia-content strong { color: #2a5298; }
-
-  .guia-table-wrapper { overflow-x: auto; margin-top: 10px; border-radius: 6px; border: 1px solid #e1e5eb; }
-  .guia-table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 800px; }
-  .guia-table th { background: #2a5298; color: #fff; padding: 10px; text-align: left; font-weight: 600; border: 1px solid #1e3c72; }
-  .guia-table td { padding: 10px; border: 1px solid #e1e5eb; vertical-align: top; }
-  .guia-table tr:nth-child(even) { background: #f8fafc; }
-  .guia-table tr:hover { background: #e8f0fb; }
-
-  @media (max-width: 768px) {
-    .tab { font-size: 12px; padding: 12px 10px; min-width: 100px; }
-    .tab-content { padding: 20px 15px; }
-    header h1 { font-size: 22px; }
-  }
+  @media (max-width: 768px) { .tab { font-size: 12px; padding: 12px 10px; min-width: 100px; } .tab-content { padding: 20px 15px; } header h1 { font-size: 22px; } }
 </style>
 </head>
 <body>
@@ -208,10 +139,13 @@
       <h3>💼 Gestionar Cargos / Vacantes</h3>
       <div class="form-grid">
         <div class="form-group"><label>Seleccionar Empresa <span class="required">*</span></label><select id="empresaCargo"><option value="">-- Seleccione --</option></select></div>
-        <div class="form-group"><label>Nombre del Cargo <span class="required">*</span></label><input type="text" id="nombreCargo" placeholder="Ej: Jefe de Servicio, Auxiliar Contable"></div>
+        <div class="form-group"><label>Nombre del Cargo <span class="required">*</span></label><input type="text" id="nombreCargo" placeholder="Ej: Líder de Inventarios, Jefe de Cocina"></div>
         <div class="form-group"><label>Número de Vacantes <span class="required">*</span></label><input type="number" id="numVacantes" min="1" value="1"></div>
       </div>
       <div style="margin-top:15px"><button class="btn btn-success" onclick="agregarCargo()">➕ Agregar Cargo</button></div>
+      <div class="alert alert-info" style="margin-top:15px">
+        <strong>Perfiles disponibles:</strong> Líder de Inventarios · Jefe de Cocina · Jefe de Servicio · Auxiliar Contable · Administrador de Punto · Jefe de RRHH/Talento Humano · Líder de Ventas Online · Coordinador de Tiendas · Asesor Comercial · Asesor Comercial de Campo · Auxiliar de Cartera · Líder de Marketing Digital
+      </div>
     </div>
     <div class="form-section">
       <h3>📋 Empresas y Cargos Registrados</h3>
@@ -222,7 +156,7 @@
   <div class="tab-content" id="tab-candidatos">
     <div class="form-section">
       <h3>👤 Registrar Candidato</h3>
-      <div class="alert alert-info">💡 <strong>Nota:</strong> Puede registrar múltiples candidatos para la misma vacante.</div>
+      <div class="alert alert-info">💡 Puede registrar múltiples candidatos para la misma vacante.</div>
       <div class="form-grid">
         <div class="form-group"><label>Empresa <span class="required">*</span></label><select id="empresaCandidato" onchange="cargarCargosCandidato()"><option value="">-- Seleccione --</option></select></div>
         <div class="form-group">
@@ -235,14 +169,14 @@
         </div>
       </div>
       <div class="form-grid" style="margin-top:15px">
-        <div class="form-group"><label>Cédula <span class="required">*</span></label><input type="text" id="cedula" placeholder="Ej: 1020304050"></div>
-        <div class="form-group"><label>Nombres y Apellidos <span class="required">*</span></label><input type="text" id="nombreCandidato" placeholder="Ej: Juan Pérez García"></div>
-        <div class="form-group"><label>Profesión <span class="required">*</span></label><input type="text" id="profesion" placeholder="Ej: Administrador de Empresas"></div>
-        <div class="form-group"><label>Edad <span class="required">*</span></label><input type="number" id="edad" min="18" max="70" placeholder="Ej: 32"></div>
-        <div class="form-group"><label>Tiempo de Experiencia (años) <span class="required">*</span></label><input type="number" id="experiencia" min="0" max="50" placeholder="Ej: 5"></div>
-        <div class="form-group"><label>Teléfono <span class="required">*</span></label><input type="tel" id="telefono" placeholder="Ej: 3001234567"></div>
-        <div class="form-group"><label>Correo Electrónico <span class="required">*</span></label><input type="email" id="correo" placeholder="Ej: juan@email.com"></div>
-        <div class="form-group" style="grid-column: span 2"><label>Dirección <span class="required">*</span></label><input type="text" id="direccion" placeholder="Ej: Calle 123 # 45-67, Bogotá"></div>
+        <div class="form-group"><label>Cédula <span class="required">*</span></label><input type="text" id="cedula"></div>
+        <div class="form-group"><label>Nombres y Apellidos <span class="required">*</span></label><input type="text" id="nombreCandidato"></div>
+        <div class="form-group"><label>Profesión <span class="required">*</span></label><input type="text" id="profesion"></div>
+        <div class="form-group"><label>Edad <span class="required">*</span></label><input type="number" id="edad" min="18" max="70"></div>
+        <div class="form-group"><label>Experiencia (años) <span class="required">*</span></label><input type="number" id="experiencia" min="0" max="50"></div>
+        <div class="form-group"><label>Teléfono <span class="required">*</span></label><input type="tel" id="telefono"></div>
+        <div class="form-group"><label>Correo Electrónico <span class="required">*</span></label><input type="email" id="correo"></div>
+        <div class="form-group" style="grid-column:span 2"><label>Dirección <span class="required">*</span></label><input type="text" id="direccion"></div>
       </div>
       <div style="margin-top:15px"><button class="btn btn-success" onclick="agregarCandidato()">➕ Registrar Candidato</button></div>
     </div>
@@ -256,9 +190,9 @@
     <div class="form-section">
       <h3>📊 Matriz de Evaluación</h3>
       <div class="cascade-grid">
-        <div class="cascade-step" data-step="1"><label>1. Seleccione Empresa <span class="required">*</span></label><select id="evalEmpresa" onchange="cargarCargosEval()" style="width:100%"><option value="">-- Seleccione empresa --</option></select></div>
-        <div class="cascade-step" data-step="2"><label>2. Seleccione Cargo <span class="required">*</span></label><select id="evalCargo" onchange="cargarCandidatosEval()" disabled style="width:100%"><option value="">-- Primero seleccione empresa --</option></select></div>
-        <div class="cascade-step" data-step="3"><label>3. Seleccione Candidato <span class="required">*</span></label><select id="evalCandidato" onchange="cargarEvaluacion()" disabled style="width:100%"><option value="">-- Primero seleccione cargo --</option></select></div>
+        <div class="cascade-step" data-step="1"><label>1. Empresa <span class="required">*</span></label><select id="evalEmpresa" onchange="cargarCargosEval()" style="width:100%"><option value="">-- Seleccione empresa --</option></select></div>
+        <div class="cascade-step" data-step="2"><label>2. Cargo <span class="required">*</span></label><select id="evalCargo" onchange="cargarCandidatosEval()" disabled style="width:100%"><option value="">-- Primero seleccione empresa --</option></select></div>
+        <div class="cascade-step" data-step="3"><label>3. Candidato <span class="required">*</span></label><select id="evalCandidato" onchange="cargarEvaluacion()" disabled style="width:100%"><option value="">-- Primero seleccione cargo --</option></select></div>
       </div>
       <div id="infoCandidatoEval"></div>
       <div id="matrizEvaluacion"></div>
@@ -272,7 +206,7 @@
       <div class="cascade-grid">
         <div class="cascade-step" data-step="1"><label>1. Empresa <span class="required">*</span></label><select id="filtroEmpresa" onchange="cargarCargosResultados()" style="width:100%"><option value="">-- Seleccione empresa --</option></select></div>
         <div class="cascade-step" data-step="2"><label>2. Cargo <span class="required">*</span></label><select id="filtroCargo" onchange="cargarCandidatosResultados()" disabled style="width:100%"><option value="">-- Primero seleccione empresa --</option></select></div>
-        <div class="cascade-step" data-step="3"><label>3. Candidato a Analizar <span class="required">*</span></label><select id="filtroCandidato" onchange="mostrarResultados()" disabled style="width:100%"><option value="">-- Primero seleccione cargo --</option></select></div>
+        <div class="cascade-step" data-step="3"><label>3. Candidato <span class="required">*</span></label><select id="filtroCandidato" onchange="mostrarResultados()" disabled style="width:100%"><option value="">-- Primero seleccione cargo --</option></select></div>
       </div>
       <div id="contenidoResultados"></div>
     </div>
@@ -285,9 +219,60 @@ let empresas = JSON.parse(localStorage.getItem('empresas') || '[]');
 let candidatos = JSON.parse(localStorage.getItem('candidatos') || '[]');
 let evaluaciones = JSON.parse(localStorage.getItem('evaluaciones') || '{}');
 let currentEvalConfig = null;
+let radarChartInstance = null;
 
-// ============ CONFIGURACIÓN DINÁMICA POR CARGO ============
+// ============ CONFIGURACIÓN DE PERFILES (12) ============
 const CONFIGURACION_CARGOS = {
+  lider_inventarios: {
+    nombre: "Líder de Inventarios",
+    competencias: [
+      { nombre: 'Control y exactitud del inventario', peso: 30 },
+      { nombre: 'Recepción y almacenamiento', peso: 15 },
+      { nombre: 'Rotación e inocuidad', peso: 20 },
+      { nombre: 'Costos, mermas y abastecimiento', peso: 25 },
+      { nombre: 'Compromiso', peso: 10 }
+    ],
+    escala: [
+      "5 - Sobresaliente: Dominio total, ejemplos concretos con resultados medibles, autonomía y optimización de procesos.",
+      "4 - Bueno: Cumple completamente, aporta ejemplos claros y muestra iniciativa.",
+      "3 - Aceptable: Aplica parcialmente, requiere acompañamiento ocasional.",
+      "2 - Básico: Conocimiento superficial, respuestas vagas, requiere supervisión constante.",
+      "1 - Deficiente: No evidencia la competencia ni experiencia relevante."
+    ],
+    interpretacion: [
+      { min: 90, max: 100, texto: '✅ ALTAMENTE RECOMENDADO - Control riguroso de inventarios, excelente gestión de costos, mermas y abastecimiento.', clase: 'decision-hire' },
+      { min: 80, max: 89.99, texto: '👍 RECOMENDADO - Cumple el perfil. Buen manejo de existencias, recepción, rotación y costos.', clase: 'decision-recommend' },
+      { min: 70, max: 79.99, texto: '⚠️ RECOMENDADO CON PLAN DE DESARROLLO - Brechas en control, costos o abastecimiento.', clase: 'decision-reserve' },
+      { min: 60, max: 69.99, texto: '🔍 AJUSTE PARCIAL - Podría ser auxiliar de inventarios, aún no lidera de forma autónoma.', clase: 'decision-reserve' },
+      { min: 0, max: 59.99, texto: '❌ NO RECOMENDADO - No demuestra competencias críticas de inventarios.', clase: 'decision-no' }
+    ],
+    guiaEntrevista: '<h4>📋 Matriz - Líder de Inventarios</h4><p><strong>Justificación:</strong> El 55% se concentra en control de inventarios, costos, mermas y abastecimiento por su impacto directo en rentabilidad y continuidad operativa.</p><h4>1. Apertura</h4><ul><li>Trayectoria liderando inventarios o bodega.</li><li>¿Qué tipos de productos has manejado (perecederos, congelados, secos)?</li></ul><h5>A. Control y exactitud del inventario (30%)</h5><ul><li>Describe tu proceso de inventario físico. ¿Frecuencia y cómo aseguras exactitud?</li><li>Cuéntame una diferencia significativa entre físico y sistema: ¿cómo la investigaste y resolviste?</li><li>¿Qué controles aplicas a entradas, salidas y transferencias?</li></ul><h5>B. Recepción y almacenamiento (15%)</h5><ul><li>¿Qué verificas antes de aceptar un pedido?</li><li>¿Cómo organizas el almacenamiento para optimizar espacio y ubicación?</li><li>¿Qué haces ante diferencias de cantidad o calidad?</li></ul><h5>C. Rotación e inocuidad (20%)</h5><ul><li>¿Qué método de rotación usas (PEPS/FIFO) y cómo aseguras su cumplimiento?</li><li>¿Cómo controlas vencimientos y productos próximos a vencer?</li><li>Normas de inocuidad en almacenamiento y manipulación.</li></ul><h5>D. Costos, mermas y abastecimiento (25%)</h5><ul><li>¿Cómo calculas y controlas mermas? Ejemplo de reducción logr.</li><li>¿Cómo determinas puntos de reorden y cantidades óptimas de pedido?</li><li>Negociación con proveedores por calidad o entrega.</li></ul><h5>E. Compromiso (10%)</h5><ul><li>¿Cómo manejas picos de demanda o emergencias de inventario?</li><li>¿Qué haces si un compañero incumple procedimientos?</li></ul><h4>3. Caso Práctico</h4><p><strong>Escenario:</strong> Viernes en la tarde, fin de semana de alta demanda: diferencia de $500.000 en productos de alto valor; proveedor clave no entregó y no hay stock; 15 productos vencen en 3 días; error del sistema en entradas del día anterior; reporte urgente de mermas del mes. ¿Cómo priorizas y qué decides?</p>'
+  },
+  jefe_cocina: {
+    nombre: "Jefe de Cocina",
+    competencias: [
+      { nombre: 'Liderazgo y trabajo en equipo', peso: 25 },
+      { nombre: 'Producción y tiempos de servicio', peso: 20 },
+      { nombre: 'Calidad e inocuidad alimentaria', peso: 30 },
+      { nombre: 'Costos, recetas y aprovechamiento', peso: 15 },
+      { nombre: 'Compromiso', peso: 10 }
+    ],
+    escala: [
+      "5 - Sobresaliente: Dominio total, liderazgo real, mantiene calidad y tiempos bajo presión con resultados medibles.",
+      "4 - Bueno: Cumple completamente, ejemplos claros e iniciativa.",
+      "3 - Aceptable: Aplica parcialmente, requiere acompañamiento ocasional.",
+      "2 - Básico: Conocimiento superficial, requiere supervisión constante.",
+      "1 - Deficiente: No evidencia la competencia ni experiencia relevante."
+    ],
+    interpretacion: [
+      { min: 90, max: 100, texto: '✅ ALTAMENTE RECOMENDADO - Liderazgo sólido, excelente producción, inocuidad y control de costos.', clase: 'decision-hire' },
+      { min: 80, max: 89.99, texto: '👍 RECOMENDADO - Cumple el perfil de jefe de cocina. Curva de adaptación corta.', clase: 'decision-recommend' },
+      { min: 70, max: 79.99, texto: '⚠️ RECOMENDADO CON PLAN DE DESARROLLO - Brechas en liderazgo, producción, inocuidad o costos.', clase: 'decision-reserve' },
+      { min: 60, max: 69.99, texto: '🔍 AJUSTE PARCIAL - Podría ser cocinero senior, aún no lidera cocina de forma autónoma.', clase: 'decision-reserve' },
+      { min: 0, max: 59.99, texto: '❌ NO RECOMENDADO - No demuestra competencias críticas de jefatura de cocina.', clase: 'decision-no' }
+    ],
+    guiaEntrevista: '<h4>📋 Matriz - Jefe de Cocina</h4><p><strong>Justificación:</strong> El 75% se concentra en liderazgo, producción e inocuidad, pues debe garantizar un servicio seguro, oportuno y de calidad en jornadas de alta demanda.</p><h4>1. Apertura</h4><ul><li>Trayectoria liderando cocinas y tamaño de equipos.</li><li>¿Qué tipo de cocina has manejado?</li></ul><h5>A. Liderazgo y trabajo en equipo (25%)</h5><ul><li>Equipo más grande o complejo que lideraste: ¿cómo distribuiste funciones?</li><li>¿Cómo corriges a un cocinero por error de preparación sin generar confrontación?</li><li>Conflicto entre miembros del equipo: ¿cómo lo manejaste?</li></ul><h5>B. Producción y tiempos de servicio (20%)</h5><ul><li>¿Cómo planificas la producción y la mise en place antes del servicio?</li><li>Sábado noche, restaurante lleno, pedidos acumulados: ¿cómo coordinas la salida?</li><li>¿Qué haces si un plato se retrasa y el cliente espera?</li></ul><h5>C. Calidad e inocuidad alimentaria (30%)</h5><ul><li>Normas de inocuidad (BPM/HACCP), control de temperaturas de almacenamiento y cocción.</li><li>¿Cómo previenes contaminación cruzada entre crudos y listos para consumo?</li><li>Caso real de problema de calidad o inocuidad: ¿cómo lo manejaste?</li></ul><h5>D. Costos, recetas y aprovechamiento (15%)</h5><ul><li>¿Cómo calculas el costo de un plato?</li><li>¿Cómo estandarizas recetas para consistencia en sabor y porción?</li><li>Estrategia implementada para reducir desperdicios o aprovechar insumos.</li></ul><h5>E. Compromiso (10%)</h5><ul><li>¿Cómo manejas alta demanda o emergencias?</li><li>¿Qué haces si un compañero incumple estándares de inocuidad?</li></ul><h4>3. Caso Práctico</h4><p><strong>Escenario:</strong> Sábado noche, restaurante lleno: cliente se queja de plato frío y mal presentado; un cocinero manipula alimentos listos sin guantes; se acabó insumo del plato más vendido; el lavaplatos se enfermó; reporte urgente de costos del mes. ¿Cómo priorizas y qué decides?</p>'
+  },
   jefe_servicio: {
     nombre: "Jefe de Servicio",
     competencias: [
@@ -298,20 +283,20 @@ const CONFIGURACION_CARGOS = {
       { nombre: 'Gestión de proveedores, pedidos e inventarios', peso: 15 }
     ],
     escala: [
-      "5 - Sobresaliente: Demuestra seguridad, criterio práctico, capacidad de anticipación y toma decisiones claras orientadas al servicio y a los resultados.",
-      "4 - Bueno: Demuestra buen criterio, organiza sus acciones, identifica prioridades y propone soluciones acordes con la operación.",
-      "3 - Aceptable: Responde de manera adecuada y plantea acciones funcionales, aunque con poca profundidad o anticipación.",
-      "2 - Bajo: Tiene una idea básica, pero sus respuestas son incompletas y necesita mucho acompañamiento.",
-      "1 - Deficiente: No demuestra manejo del tema, responde de forma confusa o propone acciones poco adecuadas."
+      "5 - Sobresaliente: Seguridad, criterio práctico, anticipación y decisiones claras orientadas al servicio y resultados.",
+      "4 - Bueno: Buen criterio, organiza acciones, identifica prioridades y propone soluciones.",
+      "3 - Aceptable: Acciones funcionales con poca profundidad o anticipación.",
+      "2 - Bajo: Idea básica, respuestas incompletas, necesita mucho acompañamiento.",
+      "1 - Deficiente: No demuestra manejo del tema o propone acciones inadecuadas."
     ],
     interpretacion: [
       { min: 90, max: 100, texto: '✅ SOBRESALIENTE - Perfil excepcional para liderar el servicio.', clase: 'decision-hire' },
       { min: 80, max: 89.99, texto: '👍 BUENO - Cumple ampliamente con el perfil requerido.', clase: 'decision-recommend' },
       { min: 70, max: 79.99, texto: '⚠️ ACEPTABLE - Puede desempeñar el cargo con oportunidades de fortalecimiento.', clase: 'decision-reserve' },
-      { min: 60, max: 69.99, texto: '🔍 BAJO - Presenta vacíos significativos, requiere capacitación.', clase: 'decision-reserve' },
+      { min: 60, max: 69.99, texto: '🔍 BAJO - Vacíos significativos, requiere capacitación.', clase: 'decision-reserve' },
       { min: 0, max: 59.99, texto: '❌ DEFICIENTE - No evidencia las competencias necesarias.', clase: 'decision-no' }
     ],
-    guiaEntrevista: '<h4>📋 Matriz de Evaluación - Jefe de Servicio</h4><p>Evalúe cada competencia del 1 al 5 según los criterios específicos.</p><h5>1. Liderazgo y coordinación del equipo (25%)</h5><ul><li>5: Lidera con seguridad, reorganiza rápidamente bajo presión.</li><li>4: Distribuye tareas, comunica claramente y hace seguimiento.</li><li>3: Organiza al equipo y aborda dificultades adecuadamente.</li><li>2: Da instrucciones básicas sin seguimiento claro.</li><li>1: No sabe cómo organizar o corregir al equipo.</li></ul><h5>2. Organización y programación del servicio (25%)</h5><ul><li>5: Se anticipa a necesidades, mantiene continuidad ante imprevistos.</li><li>4: Considera horarios, demanda, descansos y contingencias.</li><li>3: Distribuye personal y tareas de forma funcional.</li><li>2: Organiza de forma reactiva y con poca claridad.</li><li>1: No logra organizar turnos ni priorizar necesidades.</li></ul><h5>3. Orientación al servicio y manejo de clientes (20%)</h5><ul><li>5: Maneja con empatía y rapidez, recupera la experiencia del cliente.</li><li>4: Escucha, verifica, soluciona y hace seguimiento.</li><li>3: Atiende respetuosamente y plantea solución adecuada.</li><li>2: Escucha pero ofrece soluciones poco claras.</li><li>1: No sabe abordar inconformidades o empeora la situación.</li></ul><h5>4. Control operativo y administrativo (15%)</h5><ul><li>5: Controla, identifica causas y propone acciones preventivas.</li><li>4: Verifica soportes, identifica causas y documenta adecuadamente.</li><li>3: Revisa y reporta correctamente las novedades.</li><li>2: Realiza verificaciones parciales, omite información.</li><li>1: No identifica qué debe revisar o controlar.</li></ul><h5>5. Gestión de proveedores, pedidos e inventarios (15%)</h5><ul><li>5: Se anticipa a faltantes, detecta diferencias oportunamente.</li><li>4: Controla pedido, recepción, existencias y novedades.</li><li>3: Revisa cantidades, condiciones y necesidades.</li><li>2: Hace verificaciones básicas incompletas.</li><li>1: Recibe o solicita productos sin controles.</li></ul>'
+    guiaEntrevista: '<h4>📋 Matriz - Jefe de Servicio</h4><h5>1. Liderazgo y coordinación (25%)</h5><ul><li>5: Lidera con seguridad y reorganiza bajo presión.</li><li>3: Organiza y aborda dificultades adecuadamente.</li><li>1: No sabe organizar ni corregir al equipo.</li></ul><h5>2. Organización y programación (25%)</h5><ul><li>5: Se anticipa y mantiene continuidad ante imprevistos.</li><li>3: Distribuye personal y tareas de forma funcional.</li><li>1: No logra organizar turnos ni priorizar.</li></ul><h5>3. Orientación al servicio (20%)</h5><ul><li>5: Empatía y rapidez, recupera la experiencia del cliente.</li><li>3: Atiende con respeto y plantea solución adecuada.</li><li>1: No sabe abordar inconformidades.</li></ul><h5>4. Control operativo y administrativo (15%)</h5><ul><li>5: Identifica causas y propone acciones preventivas.</li><li>3: Revisa y reporta novedades correctamente.</li><li>1: No identifica qué controlar.</li></ul><h5>5. Proveedores, pedidos e inventarios (15%)</h5><ul><li>5: Se anticipa a faltantes y detecta diferencias.</li><li>3: Revisa cantidades y condiciones.</li><li>1: Recibe o solicita sin controles.</li></ul>'
   },
   auxiliar_contable: {
     nombre: "Auxiliar Contable",
@@ -323,20 +308,20 @@ const CONFIGURACION_CARGOS = {
       { nombre: 'Organización y archivo documental', peso: 10 }
     ],
     escala: [
-      "5 - Excelente: evidencia dominio claro, experiencia y criterio adecuado.",
-      "4 - Bueno: cumple con lo esperado y presenta conocimientos suficientes.",
-      "3 - Aceptable: tiene conocimientos básicos, pero requiere acompañamiento.",
-      "2 - Bajo: presenta vacíos importantes para desempeñar la función.",
-      "1 - Deficiente: no demuestra conocimientos o experiencia suficiente."
+      "5 - Excelente: Dominio claro, experiencia y criterio adecuado.",
+      "4 - Bueno: Cumple lo esperado con conocimientos suficientes.",
+      "3 - Aceptable: Conocimientos básicos, requiere acompañamiento.",
+      "2 - Bajo: Vacíos importantes para desempeñar la función.",
+      "1 - Deficiente: No demuestra conocimientos ni experiencia suficiente."
     ],
     interpretacion: [
       { min: 90, max: 100, texto: '✅ AJUSTE SOBRESALIENTE - Perfil altamente recomendado.', clase: 'decision-hire' },
       { min: 80, max: 89.99, texto: '👍 ALTO AJUSTE - Cumple ampliamente los requerimientos.', clase: 'decision-recommend' },
       { min: 70, max: 79.99, texto: '⚠️ AJUSTE FAVORABLE - Puede desempeñar el cargo con fortalecimiento.', clase: 'decision-reserve' },
       { min: 60, max: 69.99, texto: '🔍 AJUSTE PARCIAL - Requiere capacitación importante.', clase: 'decision-reserve' },
-      { min: 0, max: 59.99, texto: '❌ BAJO AJUSTE - No evidencia competencias suficientes.', clase: 'decision-no' }
+      { min: 0, max: 59.99, texto: '❌ BAJO AJUSTE - No evidencia competencias técnicas suficientes.', clase: 'decision-no' }
     ],
-    guiaEntrevista: '<h4>📋 Matriz de Evaluación - Auxiliar Contable</h4><p><strong>⚠️ Nota:</strong> "Registro contable y precisión" es crítica (mínimo 3/5).</p><h5>1. Registro contable y precisión (30% - Crítica)</h5><ul><li>Describa el registro de una factura de venta con IVA y retefuente.</li><li>¿Cómo maneja una nota crédito por devolución?</li><li>Cuénteme sobre un error contable que haya detectado y corregido.</li></ul><h5>2. Conciliaciones bancarias (25%)</h5><ul><li>Describa su proceso de conciliación bancaria.</li><li>¿Cómo depura partidas en tránsito antiguas?</li></ul><h5>3. Gestión de cartera (20%)</h5><ul><li>¿Cómo organiza el seguimiento de cuentas por cobrar?</li><li>¿Cómo aplica un pago con varias facturas abiertas?</li></ul><h5>4. Apoyo tributario (15%)</h5><ul><li>¿Qué información prepara para retención en la fuente e IVA?</li><li>¿Cómo valida facturas electrónicas?</li></ul><h5>5. Organización y archivo (10%)</h5><ul><li>¿Cómo organiza el archivo físico y digital?</li><li>¿Cuánto tarda en localizar un soporte?</li></ul>'
+    guiaEntrevista: '<h4>📋 Matriz - Auxiliar Contable</h4><p><strong>⚠️</strong> "Registro contable y precisión" es crítica (mínimo 3/5).</p><h5>1. Registro contable y precisión (30%)</h5><ul><li>Registro de factura de venta con IVA y retefuente: cuentas afectadas.</li><li>Nota crédito por devolución: validaciones previas.</li><li>Error contable detectado y corregido.</li></ul><h5>2. Conciliaciones bancarias (25%)</h5><ul><li>Proceso de conciliación y partidas frecuentes en diferencia.</li><li>Depuración de partidas en tránsito antiguas.</li></ul><h5>3. Gestión de cartera (20%)</h5><ul><li>Seguimiento de vencimientos por cobrar y pagar.</li><li>Aplicación de pagos con varias facturas abiertas.</li></ul><h5>4. Apoyo tributario (15%)</h5><ul><li>Información para retefuente e IVA; exógena.</li><li>Validación de facturas electrónicas ante la DIAN.</li></ul><h5>5. Organización y archivo (10%)</h5><ul><li>Archivo físico y digital, trazabilidad de soportes.</li></ul>'
   },
   administrador_punto: {
     nombre: "Administrador de Punto",
@@ -348,20 +333,20 @@ const CONFIGURACION_CARGOS = {
       { nombre: 'Control, responsabilidad y orientación a resultados', peso: 15 }
     ],
     escala: [
-      "5 - Sobresaliente: Demuestra dominio total, ejemplos concretos con resultados medibles.",
-      "4 - Bueno: Cumple completamente, aporta ejemplos claros, muestra iniciativa.",
-      "3 - Aceptable: Conoce y aplica parcialmente, requiere acompañamiento.",
+      "5 - Sobresaliente: Dominio total con ejemplos y resultados medibles.",
+      "4 - Bueno: Cumple completamente, ejemplos claros e iniciativa.",
+      "3 - Aceptable: Aplica parcialmente, requiere acompañamiento.",
       "2 - Básico: Conocimiento superficial, respuestas vagas.",
       "1 - Deficiente: No evidencia la competencia."
     ],
     interpretacion: [
-      { min: 90, max: 100, texto: '✅ ALTAMENTE RECOMENDADO - Perfil excepcional.', clase: 'decision-hire' },
+      { min: 90, max: 100, texto: '✅ ALTAMENTE RECOMENDADO - Perfil excepcional para administrar el punto.', clase: 'decision-hire' },
       { min: 80, max: 89.99, texto: '👍 RECOMENDADO - Cumple con el perfil.', clase: 'decision-recommend' },
       { min: 70, max: 79.99, texto: '⚠️ RECOMENDADO CON PLAN DE DESARROLLO.', clase: 'decision-reserve' },
       { min: 60, max: 69.99, texto: '🔍 AJUSTE PARCIAL - Conviene comparar candidatos.', clase: 'decision-reserve' },
       { min: 0, max: 59.99, texto: '❌ NO RECOMENDADO.', clase: 'decision-no' }
     ],
-    guiaEntrevista: '<h4>📋 Matriz de Evaluación - Administrador de Punto</h4><h5>1. Liderazgo y gestión de equipos (25%)</h5><ul><li>Cuéntame sobre el equipo más grande que has liderado.</li><li>¿Cómo corriges a un colaborador sin generar confrontación?</li></ul><h5>2. Organización y planificación (25%)</h5><ul><li>¿Cómo organizas un turno típico de apertura a cierre?</li><li>Viernes noche, punto lleno, cocina atrasada, mesero enfermo. ¿Cómo priorizas?</li></ul><h5>3. Resolución de problemas (20%)</h5><ul><li>Problema más complejo que resolviste en un punto.</li><li>¿Cómo actúas ante imprevistos no contemplados?</li></ul><h5>4. Orientación al cliente (15%)</h5><ul><li>Queja más difícil que manejaste. ¿Cómo terminó?</li></ul><h5>5. Control y resultados (15%)</h5><ul><li>¿Cómo realizas el cierre de caja y manejas inconsistencias?</li><li>¿Cómo controlas inventarios y desperdicios?</li></ul>'
+    guiaEntrevista: '<h4>📋 Matriz - Administrador de Punto</h4><h5>1. Liderazgo (25%)</h5><ul><li>Equipo más grande liderado y distribución de funciones.</li><li>Corrección de desempeño sin confrontación.</li></ul><h5>2. Organización (25%)</h5><ul><li>Turno típico de apertura a cierre.</li><li>Coordinación de cocina, servicio, caja, aseo y almacén.</li></ul><h5>3. Resolución de problemas (20%)</h5><ul><li>Problema complejo resuelto y prevención de recurrencia.</li></ul><h5>4. Servicio al cliente (15%)</h5><ul><li>Queja difícil: escucha, solución y seguimiento.</li></ul><h5>5. Control y resultados (15%)</h5><ul><li>Cierre de caja, inconsistencias, inventarios y desperdicios.</li></ul>'
   },
   jefe_rrhh: {
     nombre: "Jefe de Recursos Humanos / Talento Humano",
@@ -373,39 +358,34 @@ const CONFIGURACION_CARGOS = {
       { nombre: 'Organización, análisis y cumplimiento de procesos', peso: 10 }
     ],
     escala: [
-      "5 - Excelente: Domina legislación laboral, nómina, PILA, EPS, AFP, ARL.",
-      "4 - Bueno: Conocimientos sólidos, puede requerir consultas puntuales.",
-      "3 - Aceptable: Conoce procesos pero presenta vacíos importantes.",
+      "5 - Excelente: Domina legislación laboral, nómina, prestaciones, seguridad social, PILA, EPS, AFP, ARL, cajas, novedades, contratación y retiro.",
+      "4 - Bueno: Conocimientos sólidos y experiencia práctica; consultas puntuales.",
+      "3 - Aceptable: Conoce procesos pero presenta vacíos importantes o necesita supervisión.",
       "2 - Bajo: Conocimientos superficiales y poca experiencia práctica.",
-      "1 - Insuficiente: No demuestra dominio de los procesos esenciales."
+      "1 - Insuficiente: No domina los procesos esenciales."
     ],
     interpretacion: [
-      { min: 90, max: 100, texto: '✅ ALTAMENTE RECOMENDADO - Perfil sobresaliente.', clase: 'decision-hire' },
-      { min: 80, max: 89.99, texto: '👍 RECOMENDADO - Cumple con el perfil.', clase: 'decision-recommend' },
+      { min: 90, max: 100, texto: '✅ ALTAMENTE RECOMENDADO - Dominio integral de RRHH, nómina y liderazgo.', clase: 'decision-hire' },
+      { min: 80, max: 89.99, texto: '👍 RECOMENDADO - Sólidos conocimientos en legislación y gestión de equipos.', clase: 'decision-recommend' },
       { min: 70, max: 79.99, texto: '⚠️ RECOMENDADO CON PLAN DE DESARROLLO.', clase: 'decision-reserve' },
       { min: 60, max: 69.99, texto: '🔍 AJUSTE PARCIAL.', clase: 'decision-reserve' },
       { min: 0, max: 59.99, texto: '❌ NO RECOMENDADO.', clase: 'decision-no' }
     ],
-    guiaEntrevista: '<h4>📋 Matriz de Evaluación - Jefe de RRHH</h4><p><strong>⚠️ Nota:</strong> "Conocimiento laboral y nómina" es crítica (mínimo 4/5).</p><h5>1. Conocimiento laboral y nómina (30% - Crítica)</h5><ul><li>Describa el proceso completo de liquidación de nómina mensual y reporte PILA.</li><li>¿Cómo maneja un despido o reclamación ante Ministerio del Trabajo?</li></ul><h5>2. Liderazgo y gestión de equipos (25%)</h5><ul><li>Cuénteme sobre un cambio organizacional que gestionó.</li></ul><h5>3. Gestión del talento y conflictos (20%)</h5><ul><li>Describa un conflicto grave que resolvió entre áreas.</li></ul><h5>4. Confidencialidad y toma de decisiones (15%)</h5><ul><li>¿Cómo garantiza confidencialidad de nómina?</li></ul><h5>5. Organización y procesos (10%)</h5><ul><li>¿Qué KPIs de gestión humana reporta a gerencia?</li></ul>'
+    guiaEntrevista: '<h4>📋 Matriz - Jefe de RRHH</h4><p><strong>⚠️</strong> "Conocimiento laboral y nómina" es crítica (mínimo 4/5).</p><h5>1. Conocimiento laboral y nómina (30%)</h5><ul><li>Proceso completo de liquidación de nómina, novedades y PILA.</li><li>Manejo de despido o reclamación ante Ministerio del Trabajo.</li></ul><h5>2. Liderazgo (25%)</h5><ul><li>Cambio organizacional gestionado y comunicación al equipo.</li></ul><h5>3. Talento y conflictos (20%)</h5><ul><li>Conflicto grave entre áreas: rol y resolución.</li></ul><h5>4. Confidencialidad (15%)</h5><ul><li>Protección de información de nómina y datos personales.</li></ul><h5>5. Procesos (10%)</h5><ul><li>KPIs de gestión humana reportados a gerencia.</li></ul>'
   },
   marketing: {
     nombre: "Líder de Marketing Digital",
     competencias: [
-      { nombre: 'Experiencia', peso: 10 },
-      { nombre: 'Meta Ads', peso: 15 },
-      { nombre: 'Generación de Leads', peso: 10 },
-      { nombre: 'Analítica', peso: 5 },
-      { nombre: 'Estrategia Digital', peso: 15 },
-      { nombre: 'Creatividad', peso: 10 },
-      { nombre: 'Liderazgo', peso: 10 },
-      { nombre: 'Comunicación', peso: 5 },
-      { nombre: 'Caso Práctico', peso: 10 },
-      { nombre: 'Ajuste Cultural', peso: 10 }
+      { nombre: 'Experiencia', peso: 10 }, { nombre: 'Meta Ads', peso: 15 },
+      { nombre: 'Generación de Leads', peso: 10 }, { nombre: 'Analítica', peso: 5 },
+      { nombre: 'Estrategia Digital', peso: 15 }, { nombre: 'Creatividad', peso: 10 },
+      { nombre: 'Liderazgo', peso: 10 }, { nombre: 'Comunicación', peso: 5 },
+      { nombre: 'Caso Práctico', peso: 10 }, { nombre: 'Ajuste Cultural', peso: 10 }
     ],
     escala: [
-      "5 - Excelente: Seguridad, ejemplos reales, resultados medibles.",
-      "4 - Bueno: Experiencia, responde correctamente.",
-      "3 - Aceptable: Conoce teoría, requiere acompañamiento.",
+      "5 - Excelente: Ejemplos reales, resultados medibles y pensamiento estratégico.",
+      "4 - Bueno: Experiencia, indicadores y liderazgo con poca supervisión.",
+      "3 - Aceptable: Conoce teoría, le falta visión estratégica.",
       "2 - Bajo: Respuestas generales, sin métricas.",
       "1 - Deficiente: No demuestra experiencia."
     ],
@@ -416,34 +396,25 @@ const CONFIGURACION_CARGOS = {
       { min: 60, max: 69.99, texto: '⛔ NO RECOMENDADO para liderazgo.', clase: 'decision-no' },
       { min: 0, max: 59.99, texto: '❌ NO CONTINUAR.', clase: 'decision-no' }
     ],
-    guiaEntrevista: '<h4>📋 Evaluación - Líder de Marketing Digital</h4><p>Enfocarse en casos de éxito, métricas ROI, gestión de equipos y estrategia omnicanal.</p>'
+    guiaEntrevista: '<h4>📋 Marketing Digital</h4><p>Enfocarse en casos de éxito, ROI, gestión de equipos y estrategia omnicanal.</p>'
   },
   asesor: {
     nombre: "Asesor Comercial",
     competencias: [
-      { nombre: 'Orientación al cliente', peso: 20 },
-      { nombre: 'Orientación al logro y ventas', peso: 20 },
-      { nombre: 'Honestidad e integridad', peso: 15 },
-      { nombre: 'Organización y disciplina', peso: 15 },
-      { nombre: 'Trabajo en equipo', peso: 10 },
-      { nombre: 'Manejo de presión', peso: 10 },
+      { nombre: 'Orientación al cliente', peso: 20 }, { nombre: 'Orientación al logro y ventas', peso: 20 },
+      { nombre: 'Honestidad e integridad', peso: 15 }, { nombre: 'Organización y disciplina', peso: 15 },
+      { nombre: 'Trabajo en equipo', peso: 10 }, { nombre: 'Manejo de presión', peso: 10 },
       { nombre: 'Comunicación', peso: 10 }
     ],
-    escala: [
-      "5 - Excelente: Supera ampliamente lo esperado.",
-      "4 - Bueno: Cumple completamente.",
-      "3 - Aceptable: Cumple parcialmente.",
-      "2 - Bajo: Presenta debilidades importantes.",
-      "1 - Deficiente: No evidencia la competencia."
-    ],
+    escala: ["5 - Excelente: Supera lo esperado.","4 - Bueno: Cumple completamente.","3 - Aceptable: Cumple parcialmente.","2 - Bajo: Debilidades importantes.","1 - Deficiente: No evidencia."],
     interpretacion: [
       { min: 92, max: 100, texto: '✅ ALTAMENTE RECOMENDADO.', clase: 'decision-hire' },
       { min: 80, max: 91.99, texto: '👍 RECOMENDADO.', clase: 'decision-recommend' },
-      { min: 70, max: 79.99, texto: '⚠️ RECOMENDADO CON PLAN DE DESARROLLO.', clase: 'decision-reserve' },
+      { min: 70, max: 79.99, texto: '⚠️ CON PLAN DE DESARROLLO.', clase: 'decision-reserve' },
       { min: 60, max: 69.99, texto: '🔍 AJUSTE PARCIAL.', clase: 'decision-reserve' },
       { min: 0, max: 59.99, texto: '❌ NO RECOMENDADO.', clase: 'decision-no' }
     ],
-    guiaEntrevista: '<h4>📋 Evaluación - Asesor Comercial</h4><h5>Orientación al cliente</h5><ul><li>Cuéntame sobre un cliente difícil que resolviste.</li></ul><h5>Orientación al logro</h5><ul><li>Háblame de una meta comercial que cumpliste.</li></ul><h5>Honestidad</h5><ul><li>Si al cerrar caja encuentras dinero de más, ¿qué harías?</li></ul>'
+    guiaEntrevista: '<h4>📋 Asesor Comercial</h4><ul><li>Cliente difícil que resolviste.</li><li>Meta comercial cumplida y estrategia usada.</li><li>Si al cerrar caja encuentras dinero de más, ¿qué harías?</li></ul>'
   },
   auxiliar_cartera: {
     nombre: "Auxiliar de Cartera",
@@ -453,21 +424,15 @@ const CONFIGURACION_CARGOS = {
       { nombre: 'Manejo de Cartera y Gestión de Cobro', peso: 35 },
       { nombre: 'Análisis y Atención al Detalle', peso: 30 }
     ],
-    escala: [
-      "5 - Sobresaliente: Demuestra dominio total.",
-      "4 - Bueno: Aplica metodologías estructuradas.",
-      "3 - Aceptable: Sigue procedimientos establecidos.",
-      "2 - Básico: Conocimiento superficial.",
-      "1 - Deficiente: No demuestra competencias."
-    ],
+    escala: ["5 - Sobresaliente: Dominio total, propone mejoras.","4 - Bueno: Metodologías estructuradas.","3 - Aceptable: Sigue procedimientos.","2 - Básico: Requiere supervisión constante.","1 - Deficiente: Carece de método."],
     interpretacion: [
       { min: 90, max: 100, texto: '✅ ALTAMENTE RECOMENDADO.', clase: 'decision-hire' },
       { min: 80, max: 89.99, texto: '👍 RECOMENDADO.', clase: 'decision-recommend' },
-      { min: 70, max: 79.99, texto: '⚠️ RECOMENDADO CON PLAN DE DESARROLLO.', clase: 'decision-reserve' },
+      { min: 70, max: 79.99, texto: '⚠️ CON PLAN DE DESARROLLO.', clase: 'decision-reserve' },
       { min: 60, max: 69.99, texto: '🔍 AJUSTE PARCIAL.', clase: 'decision-reserve' },
       { min: 0, max: 59.99, texto: '❌ NO RECOMENDADO.', clase: 'decision-no' }
     ],
-    guiaEntrevista: '<h4>📋 Evaluación - Auxiliar de Cartera</h4><h5>Servicio al Cliente (20%)</h5><ul><li>Cuéntame sobre un cliente inconforme con el cobro.</li></ul><h5>Manejo de Cartera (35%)</h5><ul><li>¿Qué criterios usas para priorizar el contacto?</li></ul><h5>Análisis y Detalle (30%)</h5><ul><li>¿Cómo verificas que pagos queden correctamente aplicados?</li></ul>'
+    guiaEntrevista: '<h4>📋 Auxiliar de Cartera</h4><ul><li>Cliente inconforme por proceso de cobro.</li><li>Criterios para priorizar contacto y estrategias de recuperación.</li><li>Verificación de pagos, notas crédito y devoluciones.</li></ul>'
   },
   asesor_campo: {
     nombre: "Asesor Comercial de Campo",
@@ -477,24 +442,17 @@ const CONFIGURACION_CARGOS = {
       { nombre: 'Honestidad e integridad', peso: 17 },
       { nombre: 'Organización y dinamismo', peso: 13 },
       { nombre: 'Manejo de presión y resiliencia', peso: 12 },
-      { nombre: 'Trabajo en equipo', peso: 10 },
-      { nombre: 'Compromiso', peso: 10 }
+      { nombre: 'Trabajo en equipo', peso: 10 }, { nombre: 'Compromiso', peso: 10 }
     ],
-    escala: [
-      "5 - Sobresaliente: Demuestra dominio total.",
-      "4 - Bueno: Cumple completamente.",
-      "3 - Aceptable: Conoce y aplica parcialmente.",
-      "2 - Básico: Conocimiento superficial.",
-      "1 - Deficiente: No evidencia la competencia."
-    ],
+    escala: ["5 - Sobresaliente: Dominio con resultados medibles.","4 - Bueno: Cumple completamente.","3 - Aceptable: Aplica parcialmente.","2 - Básico: Respuestas vagas.","1 - Deficiente: No evidencia."],
     interpretacion: [
       { min: 90, max: 100, texto: '✅ ALTAMENTE RECOMENDADO.', clase: 'decision-hire' },
       { min: 80, max: 89.99, texto: '👍 RECOMENDADO.', clase: 'decision-recommend' },
-      { min: 70, max: 79.99, texto: '⚠️ RECOMENDADO CON PLAN DE DESARROLLO.', clase: 'decision-reserve' },
+      { min: 70, max: 79.99, texto: '⚠️ CON PLAN DE DESARROLLO.', clase: 'decision-reserve' },
       { min: 60, max: 69.99, texto: '🔍 AJUSTE PARCIAL.', clase: 'decision-reserve' },
       { min: 0, max: 59.99, texto: '❌ NO RECOMENDADO.', clase: 'decision-no' }
     ],
-    guiaEntrevista: '<h4>📋 Evaluación - Asesor Comercial de Campo</h4><h5>Orientación al logro (20%)</h5><ul><li>Háblame de una meta comercial ambiciosa que cumpliste.</li></ul><h5>Abordaje en calle (18%)</h5><ul><li>¿Cómo abordas a un cliente desinteresado?</li></ul><h5>Honestidad (17%)</h5><ul><li>¿Detectaste alguna inconsistencia manejando dinero?</li></ul>'
+    guiaEntrevista: '<h4>📋 Asesor de Campo</h4><ul><li>Meta ambiciosa cumplida y estrategia.</li><li>Abordaje de cliente desinteresado paso a paso.</li><li>Inconsistencia de dinero o inventario en campo.</li></ul>'
   },
   coordinador_tiendas: {
     nombre: "Coordinador de Tiendas / Supervisor Retail",
@@ -504,102 +462,63 @@ const CONFIGURACION_CARGOS = {
       { nombre: 'Visión Comercial y Activación de Ventas', peso: 25 },
       { nombre: 'Gestión Operativa y Resolución de Problemas', peso: 20 }
     ],
-    escala: [
-      "5 - Sobresaliente: Demuestra dominio total.",
-      "4 - Bueno: Cumple completamente.",
-      "3 - Aceptable: Conoce y aplica parcialmente.",
-      "2 - Básico: Conocimiento superficial.",
-      "1 - Deficiente: No evidencia la competencia."
-    ],
+    escala: ["5 - Sobresaliente: Liderazgo estratégico multi-punto.","4 - Bueno: Gestión clara de KPIs y equipos.","3 - Aceptable: Aplica parcialmente.","2 - Básico: Sin ejemplos de liderazgo.","1 - Deficiente: No evidencia."],
     interpretacion: [
       { min: 90, max: 100, texto: '✅ ALTAMENTE RECOMENDADO.', clase: 'decision-hire' },
       { min: 80, max: 89.99, texto: '👍 RECOMENDADO.', clase: 'decision-recommend' },
-      { min: 70, max: 79.99, texto: '⚠️ RECOMENDADO CON PLAN DE DESARROLLO.', clase: 'decision-reserve' },
+      { min: 70, max: 79.99, texto: '⚠️ CON PLAN DE DESARROLLO.', clase: 'decision-reserve' },
       { min: 60, max: 69.99, texto: '🔍 AJUSTE PARCIAL.', clase: 'decision-reserve' },
       { min: 0, max: 59.99, texto: '❌ NO RECOMENDADO.', clase: 'decision-no' }
     ],
-    guiaEntrevista: '<h4>📋 Evaluación - Coordinador de Tiendas</h4><h5>Orientación a Resultados (30%)</h5><ul><li>Tiendas por debajo del presupuesto. ¿Qué plan correctivo ejecutaste?</li></ul><h5>Liderazgo (25%)</h5><ul><li>Cuéntame sobre un administrador con bajo desempeño que desarrollaste.</li></ul><h5>Visión Comercial (25%)</h5><ul><li>Describe una activación comercial que implementaste.</li></ul><h5>Gestión Operativa (20%)</h5><ul><li>Situación imprevista crítica en una tienda. ¿Cómo la resolviste?</li></ul>'
+    guiaEntrevista: '<h4>📋 Coordinador de Tiendas</h4><ul><li>Tiendas bajo presupuesto: indicadores y plan correctivo.</li><li>Administrador con bajo desempeño desarrollado.</li><li>Activación comercial implementada y resultado.</li></ul>'
   },
   lider_ventas_online: {
     nombre: "Líder de Departamento de Ventas Online",
     competencias: [
-      { nombre: 'Orientación a Resultados y Cumplimiento de Metas Digitales', peso: 25, critica: true },
+      { nombre: 'Orientación a Resultados y Metas Digitales', peso: 25, critica: true },
       { nombre: 'Gestión Comercial de Canales Online / E-commerce', peso: 20, critica: true },
       { nombre: 'Liderazgo y Desarrollo de Equipos', peso: 18, critica: true },
       { nombre: 'Analítica Comercial y Toma de Decisiones', peso: 15 },
       { nombre: 'Experiencia del Cliente y Conversión Digital', peso: 12 },
-      { nombre: 'Gestión Operativa, Inventarios y Coordinación Interáreas', peso: 10 }
+      { nombre: 'Gestión Operativa, Inventarios e Interáreas', peso: 10 }
     ],
-    escala: [
-      "5 - Sobresaliente: Dominio sólido, experiencia demostrable.",
-      "4 - Alto: Supera lo esperado, evidencia autonomía.",
-      "3 - Adecuado: Cumple con lo esperado.",
-      "2 - Bajo: Evidencia parcial, requiere acompañamiento.",
-      "1 - Muy bajo: No evidencia la competencia."
-    ],
+    escala: ["5 - Sobresaliente: Dominio sólido e impacto.","4 - Alto: Autonomía demostrada.","3 - Adecuado: Cumple lo esperado.","2 - Bajo: Requiere acompañamiento.","1 - Muy bajo: No evidencia."],
     interpretacion: [
       { min: 90, max: 100, texto: '✅ PERFIL ALTAMENTE ALINEADO.', clase: 'decision-hire' },
-      { min: 80, max: 89.99, texto: '👍 PERFIL CON ALTA ALINEACIÓN.', clase: 'decision-recommend' },
-      { min: 70, max: 79.99, texto: '⚠️ PERFIL ADECUADO, CON ASPECTOS POR VALIDAR.', clase: 'decision-reserve' },
-      { min: 60, max: 69.99, texto: '🔍 PRESENTA BRECHAS RELEVANTES.', clase: 'decision-reserve' },
-      { min: 0, max: 59.99, texto: '❌ BAJO NIVEL DE ALINEACIÓN.', clase: 'decision-no' }
+      { min: 80, max: 89.99, texto: '👍 ALTA ALINEACIÓN.', clase: 'decision-recommend' },
+      { min: 70, max: 79.99, texto: '⚠️ ADECUADO, CON ASPECTOS POR VALIDAR.', clase: 'decision-reserve' },
+      { min: 60, max: 69.99, texto: '🔍 BRECHAS RELEVANTES.', clase: 'decision-reserve' },
+      { min: 0, max: 59.99, texto: '❌ BAJA ALINEACIÓN.', clase: 'decision-no' }
     ],
-    guiaEntrevista: '<h4>📋 Evaluación - Líder de Ventas Online</h4><p><strong>⚠️ Nota:</strong> Las competencias críticas (Resultados, Gestión Online, Liderazgo) concentran 63% de la evaluación.</p><h5>1. Orientación a Resultados (25% - Crítica)</h5><ul><li>¿Cómo gestionas metas y anticipas desviaciones?</li></ul><h5>2. Gestión Comercial Online (20% - Crítica)</h5><ul><li>¿Cómo administras comercialmente un canal digital?</li></ul><h5>3. Liderazgo (18% - Crítica)</h5><ul><li>¿Cómo desarrollas y exiges resultados al equipo?</li></ul>'
+    guiaEntrevista: '<h4>📋 Líder de Ventas Online</h4><p><strong>⚠️</strong> Las 3 competencias críticas concentran el 63%.</p><ul><li>Gestión de metas y anticipación de desviaciones.</li><li>Administración comercial del canal digital.</li><li>Desarrollo y exigencia de resultados al equipo.</li></ul>'
   }
 };
 
-// ============ FUNCIÓN DE DETECCIÓN MEJORADA ============
+// ============ DETECCIÓN DE PERFIL ============
 function getConfiguracionCargo(nombreCargo) {
-  const nombre = (nombreCargo || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  
-  // 1. JEFE DE SERVICIO (prioridad ALTA)
-  if (nombre.includes('servicio') && (nombre.includes('jefe') || nombre.includes('supervisor') || nombre.includes('lider') || nombre === 'jefe_servicio')) {
-    return CONFIGURACION_CARGOS.jefe_servicio;
-  }
-  
-  // 2. AUXILIAR CONTABLE (antes de auxiliar_cartera)
-  if ((nombre.includes('contable') || nombre.includes('contabilidad') || nombre.includes('asistente contable')) && !nombre.includes('gerente') && !nombre.includes('director')) {
-    return CONFIGURACION_CARGOS.auxiliar_contable;
-  }
-  
-  // 3. ADMINISTRADOR DE PUNTO
-  if (nombre.includes('administrador') && (nombre.includes('punto') || nombre.includes('local') || nombre.includes('restaurante') || nombre.includes('sucursal'))) {
-    return CONFIGURACION_CARGOS.administrador_punto;
-  }
-  if ((nombre.includes('admin') || nombre.includes('jefe')) && nombre.includes('punto') && !nombre.includes('servicio')) {
-    return CONFIGURACION_CARGOS.administrador_punto;
-  }
-  
-  // 4. JEFE/LÍDER DE RRHH
-  const esCargoDirectivo = nombre.includes('jefe') || nombre.includes('lider') || nombre.includes('gerente') || nombre.includes('director');
-  const esAreaRRHH = nombre.includes('recursos humanos') || nombre.includes('talento humano') || nombre.includes('rrhh');
-  if (esCargoDirectivo && esAreaRRHH) return CONFIGURACION_CARGOS.jefe_rrhh;
-  if (esAreaRRHH) return CONFIGURACION_CARGOS.jefe_rrhh;
-  
-  // 5. Resto de detecciones (orden específico para evitar conflictos)
-  if (nombre.includes('lider') && (nombre.includes('ventas') || nombre.includes('online') || nombre.includes('digital') || nombre.includes('e-commerce'))) {
-    return CONFIGURACION_CARGOS.lider_ventas_online;
-  }
-  if (nombre.includes('campo') || nombre.includes('ruta') || nombre.includes('calle') || nombre.includes('visitador') || nombre.includes('terreno')) {
-    return CONFIGURACION_CARGOS.asesor_campo;
-  }
-  if (nombre.includes('coordinador') || nombre.includes('tiendas') || nombre.includes('supervisor') || nombre.includes('retail')) {
-    return CONFIGURACION_CARGOS.coordinador_tiendas;
-  }
-  if (nombre.includes('marketing')) return CONFIGURACION_CARGOS.marketing;
-  if (nombre.includes('cartera') || nombre.includes('cobro') || nombre.includes('recibo')) {
-    return CONFIGURACION_CARGOS.auxiliar_cartera;
-  }
-  if (nombre.includes('auxiliar')) return CONFIGURACION_CARGOS.auxiliar_cartera;
-  if (nombre.includes('asesor') || nombre.includes('comercial') || nombre.includes('venta')) {
-    return CONFIGURACION_CARGOS.asesor;
-  }
-  if (nombre.includes('lider')) return CONFIGURACION_CARGOS.marketing;
-  
+  const n = (nombreCargo || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const dir = n.includes('jefe') || n.includes('lider') || n.includes('coordinador') || n.includes('encargado') || n.includes('supervisor') || n.includes('gerente') || n.includes('director');
+
+  if ((n.includes('inventario') || n.includes('bodega')) && dir) return CONFIGURACION_CARGOS.lider_inventarios;
+  if ((n.includes('cocina') || n.includes('chef')) && dir) return CONFIGURACION_CARGOS.jefe_cocina;
+  if (n.includes('servicio') && dir) return CONFIGURACION_CARGOS.jefe_servicio;
+  if ((n.includes('contable') || n.includes('contabilidad')) && !n.includes('gerente') && !n.includes('director')) return CONFIGURACION_CARGOS.auxiliar_contable;
+  if (n.includes('administrador') && (n.includes('punto') || n.includes('local') || n.includes('restaurante') || n.includes('sucursal'))) return CONFIGURACION_CARGOS.administrador_punto;
+  if ((n.includes('admin') || n.includes('jefe')) && n.includes('punto')) return CONFIGURACION_CARGOS.administrador_punto;
+  const rrhh = n.includes('recursos humanos') || n.includes('talento humano') || n.includes('rrhh');
+  if (rrhh) return CONFIGURACION_CARGOS.jefe_rrhh;
+  if (n.includes('lider') && (n.includes('online') || n.includes('digital') || n.includes('e-commerce') || n.includes('ecommerce'))) return CONFIGURACION_CARGOS.lider_ventas_online;
+  if (n.includes('campo') || n.includes('ruta') || n.includes('visitador') || n.includes('terreno')) return CONFIGURACION_CARGOS.asesor_campo;
+  if (n.includes('coordinador') || n.includes('tiendas') || n.includes('supervisor') || n.includes('retail')) return CONFIGURACION_CARGOS.coordinador_tiendas;
+  if (n.includes('marketing')) return CONFIGURACION_CARGOS.marketing;
+  if (n.includes('cartera') || n.includes('cobro')) return CONFIGURACION_CARGOS.auxiliar_cartera;
+  if (n.includes('lider') && n.includes('ventas')) return CONFIGURACION_CARGOS.lider_ventas_online;
+  if (n.includes('asesor') || n.includes('comercial') || n.includes('venta')) return CONFIGURACION_CARGOS.asesor;
+  if (n.includes('auxiliar')) return CONFIGURACION_CARGOS.auxiliar_cartera;
   return CONFIGURACION_CARGOS.marketing;
 }
 
-// ============ NAVEGACIÓN TABS ============
+// ============ TABS ============
 document.querySelectorAll('.tab').forEach(tab => {
   tab.addEventListener('click', () => {
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
@@ -618,14 +537,13 @@ function guardar() {
   localStorage.setItem('evaluaciones', JSON.stringify(evaluaciones));
 }
 
-// ============ SEMAFORIZACIÓN ============
-function obtenerSemaforo(puntaje) {
-  if (puntaje >= 86) return { clase: 'traffic-green', color: '#27ae60', texto: 'Verde' };
-  if (puntaje >= 71) return { clase: 'traffic-orange', color: '#f39c12', texto: 'Naranja' };
+function obtenerSemaforo(p) {
+  if (p >= 86) return { clase: 'traffic-green', color: '#27ae60', texto: 'Verde' };
+  if (p >= 71) return { clase: 'traffic-orange', color: '#f39c12', texto: 'Naranja' };
   return { clase: 'traffic-red', color: '#e74c3c', texto: 'Rojo' };
 }
 
-// ============ GESTIÓN DE EMPRESAS ============
+// ============ EMPRESAS ============
 function agregarEmpresa() {
   const nit = document.getElementById('nit').value.trim();
   const nombre = document.getElementById('nombreEmpresa').value.trim();
@@ -635,8 +553,7 @@ function agregarEmpresa() {
   guardar();
   document.getElementById('nit').value = '';
   document.getElementById('nombreEmpresa').value = '';
-  renderEmpresas();
-  actualizarSelectsEmpresas();
+  renderEmpresas(); actualizarSelectsEmpresas();
 }
 
 function eliminarEmpresa(nit) {
@@ -644,10 +561,7 @@ function eliminarEmpresa(nit) {
   candidatos.filter(c => c.nitEmpresa === nit).forEach(c => delete evaluaciones[c.id]);
   empresas = empresas.filter(e => e.nit !== nit);
   candidatos = candidatos.filter(c => c.nitEmpresa !== nit);
-  guardar();
-  renderEmpresas();
-  actualizarSelectsEmpresas();
-  renderCandidatos();
+  guardar(); renderEmpresas(); actualizarSelectsEmpresas(); renderCandidatos();
 }
 
 function agregarCargo() {
@@ -656,81 +570,70 @@ function agregarCargo() {
   const vacantes = parseInt(document.getElementById('numVacantes').value);
   if (!nit || !nombre || !vacantes) { alert('⚠️ Complete todos los campos'); return; }
   const empresa = empresas.find(e => e.nit === nit);
-  if (empresa.cargos.find(c => c.nombre.toLowerCase() === nombre.toLowerCase())) {
-    alert('⚠️ Ya existe ese cargo en esta empresa'); return;
-  }
+  if (empresa.cargos.find(c => c.nombre.toLowerCase() === nombre.toLowerCase())) { alert('⚠️ Ya existe ese cargo'); return; }
   empresa.cargos.push({ nombre, vacantes, vacantesDisponibles: vacantes });
   guardar();
   document.getElementById('nombreCargo').value = '';
   document.getElementById('numVacantes').value = 1;
-  renderEmpresas();
-  actualizarSelectsEmpresas();
+  renderEmpresas(); actualizarSelectsEmpresas();
+  alert('✅ Cargo agregado. Perfil detectado: ' + getConfiguracionCargo(nombre).nombre);
 }
 
-function eliminarCargo(nit, idxCargo) {
-  if (!confirm('¿Eliminar este cargo y sus candidatos asociados?')) return;
+function eliminarCargo(nit, idx) {
+  if (!confirm('¿Eliminar este cargo y sus candidatos?')) return;
   const empresa = empresas.find(e => e.nit === nit);
-  const cargoNombre = empresa.cargos[idxCargo].nombre;
+  const cargoNombre = empresa.cargos[idx].nombre;
   candidatos.filter(c => c.nitEmpresa === nit && c.cargo === cargoNombre).forEach(c => delete evaluaciones[c.id]);
-  empresa.cargos.splice(idxCargo, 1);
+  empresa.cargos.splice(idx, 1);
   candidatos = candidatos.filter(c => !(c.nitEmpresa === nit && c.cargo === cargoNombre));
-  guardar();
-  renderEmpresas();
-  renderCandidatos();
+  guardar(); renderEmpresas(); renderCandidatos();
 }
 
 function renderEmpresas() {
   const cont = document.getElementById('listaEmpresas');
-  if (empresas.length === 0) {
-    cont.innerHTML = '<div class="empty-state"><div class="icon">🏢</div><p>No hay empresas registradas</p></div>';
-    return;
-  }
+  if (!empresas.length) { cont.innerHTML = '<div class="empty-state"><div class="icon">🏢</div><p>No hay empresas registradas</p></div>'; return; }
   let html = '';
   empresas.forEach(emp => {
-    html += '<div style="background:#f8fafc; padding:15px; border-radius:10px; margin-bottom:15px; border-left:4px solid #2a5298"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:10px"><div><strong style="color:#2a5298; font-size:16px">' + emp.nombre + '</strong><br><small style="color:#777">NIT: ' + emp.nit + '</small></div><button class="btn btn-danger" onclick="eliminarEmpresa(\'' + emp.nit + '\')" style="padding:6px 12px; font-size:12px">🗑️ Eliminar</button></div>';
-    if (emp.cargos.length > 0) {
-      html += '<table><thead><tr><th>Cargo</th><th>Vacantes</th><th>Candidatos</th><th>Acción</th></tr></thead><tbody>';
+    html += '<div style="background:#f8fafc;padding:15px;border-radius:10px;margin-bottom:15px;border-left:4px solid #2a5298">';
+    html += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:10px"><div><strong style="color:#2a5298;font-size:16px">' + emp.nombre + '</strong><br><small style="color:#777">NIT: ' + emp.nit + '</small></div>';
+    html += '<button class="btn btn-danger" onclick="eliminarEmpresa(\'' + emp.nit + '\')" style="padding:6px 12px;font-size:12px">🗑️ Eliminar</button></div>';
+    if (emp.cargos.length) {
+      html += '<table><thead><tr><th>Cargo</th><th>Perfil</th><th>Vacantes</th><th>Candidatos</th><th>Acción</th></tr></thead><tbody>';
       emp.cargos.forEach((c, i) => {
-        const candsCount = candidatos.filter(x => x.nitEmpresa === emp.nit && x.cargo === c.nombre).length;
+        const n = candidatos.filter(x => x.nitEmpresa === emp.nit && x.cargo === c.nombre).length;
         const disp = c.vacantesDisponibles;
-        const badgeVac = disp > 0 ? '<span class="badge badge-success">' + disp + ' disp.</span>' : '<span class="badge badge-danger">Agotado</span>';
-        const badgeCand = '<span class="badge badge-primary">' + candsCount + ' postulados</span>';
-        html += '<tr><td>' + c.nombre + '</td><td>' + badgeVac + ' / ' + c.vacantes + '</td><td>' + badgeCand + '</td><td><button class="btn btn-danger" onclick="eliminarCargo(\'' + emp.nit + '\', ' + i + ')" style="padding:5px 10px; font-size:11px">🗑️</button></td></tr>';
+        const bv = disp > 0 ? '<span class="badge badge-success">' + disp + ' disp.</span>' : '<span class="badge badge-danger">Agotado</span>';
+        html += '<tr><td>' + c.nombre + '</td><td><small>' + getConfiguracionCargo(c.nombre).nombre + '</small></td><td>' + bv + ' / ' + c.vacantes + '</td><td><span class="badge badge-primary">' + n + ' postulados</span></td>';
+        html += '<td><button class="btn btn-danger" onclick="eliminarCargo(\'' + emp.nit + '\',' + i + ')" style="padding:5px 10px;font-size:11px">🗑️</button></td></tr>';
       });
       html += '</tbody></table>';
-    } else {
-      html += '<p style="color:#888; font-size:13px; padding:10px">Sin cargos registrados</p>';
-    }
+    } else { html += '<p style="color:#888;font-size:13px;padding:10px">Sin cargos registrados</p>'; }
     html += '</div>';
   });
   cont.innerHTML = html;
 }
 
 function actualizarSelectsEmpresas() {
-  const sel1 = document.getElementById('empresaCargo');
-  const sel2 = document.getElementById('empresaCandidato');
   const opts = '<option value="">-- Seleccione --</option>' + empresas.map(e => '<option value="' + e.nit + '">' + e.nombre + ' (' + e.nit + ')</option>').join('');
-  sel1.innerHTML = opts;
-  sel2.innerHTML = opts;
+  document.getElementById('empresaCargo').innerHTML = opts;
+  document.getElementById('empresaCandidato').innerHTML = opts;
   document.getElementById('cargoCandidato').innerHTML = '<option value="">-- Seleccione cargo --</option>';
   document.getElementById('infoVacanteCargo').style.display = 'none';
 }
 
-// ============ GESTIÓN DE CANDIDATOS ============
+// ============ CANDIDATOS ============
 function cargarCargosCandidato() {
   const nit = document.getElementById('empresaCandidato').value;
   const sel = document.getElementById('cargoCandidato');
   sel.innerHTML = '<option value="">-- Seleccione cargo --</option>';
   document.getElementById('infoVacanteCargo').style.display = 'none';
-  if (!nit) return;
   const empresa = empresas.find(e => e.nit === nit);
   if (!empresa) return;
   empresa.cargos.forEach(c => {
-    const candsCount = candidatos.filter(x => x.nitEmpresa === nit && x.cargo === c.nombre).length;
-    const opt = document.createElement('option');
-    opt.value = c.nombre;
-    opt.textContent = c.nombre + ' (' + c.vacantes + ' vac. | ' + candsCount + ' cand.)';
-    sel.appendChild(opt);
+    const n = candidatos.filter(x => x.nitEmpresa === nit && x.cargo === c.nombre).length;
+    const o = document.createElement('option');
+    o.value = c.nombre; o.textContent = c.nombre + ' (' + c.vacantes + ' vac. | ' + n + ' cand.)';
+    sel.appendChild(o);
   });
 }
 
@@ -739,12 +642,11 @@ function mostrarVacantes() {
   const cargo = document.getElementById('cargoCandidato').value;
   const cont = document.getElementById('infoVacanteCargo');
   if (!nit || !cargo) { cont.style.display = 'none'; return; }
-  const empresa = empresas.find(e => e.nit === nit);
-  const c = empresa.cargos.find(x => x.nombre === cargo);
-  const candsCount = candidatos.filter(x => x.nitEmpresa === nit && x.cargo === cargo).length;
-  document.getElementById('vacanteInfo').textContent = c.vacantes + ' vacante' + (c.vacantes!==1?'s':'');
+  const c = empresas.find(e => e.nit === nit).cargos.find(x => x.nombre === cargo);
+  const n = candidatos.filter(x => x.nitEmpresa === nit && x.cargo === cargo).length;
+  document.getElementById('vacanteInfo').textContent = c.vacantes + ' vacante' + (c.vacantes !== 1 ? 's' : '');
   document.getElementById('vacanteInfo').className = 'vacancy-badge' + (c.vacantesDisponibles === 0 ? ' zero' : '');
-  document.getElementById('candidatosInfo').textContent = candsCount + ' candidato' + (candsCount!==1?'s':'');
+  document.getElementById('candidatosInfo').textContent = n + ' candidato' + (n !== 1 ? 's' : '');
   cont.style.display = 'block';
 }
 
@@ -759,24 +661,17 @@ function agregarCandidato() {
   const telefono = document.getElementById('telefono').value.trim();
   const correo = document.getElementById('correo').value.trim();
   const direccion = document.getElementById('direccion').value.trim();
-
-  if (!nit || !cargo || !cedula || !nombre || !profesion || !edad || exp === '' || !telefono || !correo || !direccion) {
-    alert('⚠️ Todos los campos son obligatorios'); return;
-  }
+  if (!nit || !cargo || !cedula || !nombre || !profesion || !edad || exp === '' || !telefono || !correo || !direccion) { alert('⚠️ Todos los campos son obligatorios'); return; }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) { alert('⚠️ Correo inválido'); return; }
   if (candidatos.find(c => c.cedula === cedula)) { alert('⚠️ Ya existe un candidato con esa cédula'); return; }
   const empresa = empresas.find(e => e.nit === nit);
-  candidatos.push({
-    id: Date.now(), cedula, nombre, profesion,
-    edad: parseInt(edad), experiencia: parseInt(exp),
-    telefono, correo, direccion,
-    nitEmpresa: nit, empresa: empresa.nombre, cargo
-  });
+  candidatos.push({ id: Date.now(), cedula, nombre, profesion, edad: parseInt(edad), experiencia: parseInt(exp), telefono, correo, direccion, nitEmpresa: nit, empresa: empresa.nombre, cargo });
   guardar();
   ['cedula','nombreCandidato','profesion','edad','experiencia','telefono','correo','direccion'].forEach(id => document.getElementById(id).value = '');
-  renderCandidatos();
-  renderEmpresas();
+  renderCandidatos(); renderEmpresas(); cargarCargosCandidato();
+  document.getElementById('empresaCandidato').value = nit;
   cargarCargosCandidato();
+  document.getElementById('cargoCandidato').value = cargo;
   mostrarVacantes();
   alert('✅ Candidato registrado exitosamente.');
 }
@@ -785,49 +680,41 @@ function eliminarCandidato(id) {
   if (!confirm('¿Eliminar este candidato?')) return;
   delete evaluaciones[id];
   candidatos = candidatos.filter(c => c.id !== id);
-  guardar();
-  renderCandidatos();
-  renderEmpresas();
+  guardar(); renderCandidatos(); renderEmpresas();
 }
 
 function renderCandidatos() {
   const cont = document.getElementById('listaCandidatos');
-  if (candidatos.length === 0) {
-    cont.innerHTML = '<div class="empty-state"><div class="icon">👥</div><p>No hay candidatos registrados</p></div>';
-    return;
-  }
+  if (!candidatos.length) { cont.innerHTML = '<div class="empty-state"><div class="icon">👥</div><p>No hay candidatos registrados</p></div>'; return; }
   const grupos = {};
   candidatos.forEach(c => {
-    const key = c.nitEmpresa + '|' + c.cargo;
-    if (!grupos[key]) grupos[key] = { empresa: c.empresa, cargo: c.cargo, cands: [] };
-    grupos[key].cands.push(c);
+    const k = c.nitEmpresa + '|' + c.cargo;
+    if (!grupos[k]) grupos[k] = { empresa: c.empresa, cargo: c.cargo, cands: [] };
+    grupos[k].cands.push(c);
   });
   let html = '';
   Object.values(grupos).forEach(g => {
-    html += '<div style="background:#e8f0fb; padding:12px 16px; border-radius:8px 8px 0 0; margin-top:15px; border-left:4px solid #2a5298"><strong style="color:#2a5298">' + g.empresa + '</strong> - ' + g.cargo + '<span class="badge badge-primary" style="margin-left:10px">' + g.cands.length + ' candidato' + (g.cands.length!==1?'s':'') + '</span></div>';
+    html += '<div style="background:#e8f0fb;padding:12px 16px;border-radius:8px 8px 0 0;margin-top:15px;border-left:4px solid #2a5298"><strong style="color:#2a5298">' + g.empresa + '</strong> - ' + g.cargo + ' <span class="badge badge-primary">' + g.cands.length + '</span></div>';
     g.cands.forEach(c => {
-      const eval_ = evaluaciones[c.id];
-      let estado = '';
-      if (eval_ && eval_.puntajeTotal > 0) {
-        const sem = obtenerSemaforo(eval_.puntajeTotal);
-        estado = '<span class="badge badge-success"><span class="traffic-light ' + sem.clase + '"></span>' + eval_.puntajeTotal.toFixed(1) + ' pts</span>';
-      } else {
-        estado = '<span class="badge badge-warning">Pendiente</span>';
+      const ev = evaluaciones[c.id];
+      let estado = '<span class="badge badge-warning">Pendiente</span>';
+      if (ev && ev.puntajeTotal > 0) {
+        const s = obtenerSemaforo(ev.puntajeTotal);
+        estado = '<span class="badge badge-success"><span class="traffic-light ' + s.clase + '"></span>' + ev.puntajeTotal.toFixed(1) + ' pts</span>';
       }
-      html += '<div class="candidate-list-item" style="border-radius:0; margin-bottom:0; border-top:1px solid #e1e5eb"><div class="candidate-info"><strong>' + c.nombre + '</strong> - CC ' + c.cedula + '<small>' + c.profesion + ' | ' + c.edad + ' años | ' + c.experiencia + ' años exp.</small><small>📞 ' + c.telefono + ' | ✉️ ' + c.correo + '</small><small>📍 ' + c.direccion + '</small></div><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap">' + estado + '<button class="btn btn-danger" onclick="eliminarCandidato(' + c.id + ')" style="padding:6px 12px; font-size:12px">🗑️</button></div></div>';
+      html += '<div class="candidate-list-item" style="margin-bottom:0;border-top:1px solid #e1e5eb"><div class="candidate-info"><strong>' + c.nombre + '</strong> - CC ' + c.cedula + '<small>' + c.profesion + ' | ' + c.edad + ' años | ' + c.experiencia + ' años exp.</small><small>📞 ' + c.telefono + ' | ✉️ ' + c.correo + '</small></div><div style="display:flex;gap:8px;align-items:center">' + estado + '<button class="btn btn-danger" onclick="eliminarCandidato(' + c.id + ')" style="padding:6px 12px;font-size:12px">🗑️</button></div></div>';
     });
   });
   cont.innerHTML = html;
 }
 
-// ============ EVALUACIÓN EN CASCADA ============
+// ============ EVALUACIÓN ============
 function inicializarEvalCascada() {
-  const selEmp = document.getElementById('evalEmpresa');
-  selEmp.innerHTML = '<option value="">-- Seleccione empresa --</option>' + empresas.map(e => '<option value="' + e.nit + '">' + e.nombre + '</option>').join('');
-  document.getElementById('evalCargo').innerHTML = '<option value="">-- Primero seleccione empresa --</option>';
-  document.getElementById('evalCargo').disabled = true;
-  document.getElementById('evalCandidato').innerHTML = '<option value="">-- Primero seleccione cargo --</option>';
-  document.getElementById('evalCandidato').disabled = true;
+  document.getElementById('evalEmpresa').innerHTML = '<option value="">-- Seleccione empresa --</option>' + empresas.map(e => '<option value="' + e.nit + '">' + e.nombre + '</option>').join('');
+  const sc = document.getElementById('evalCargo');
+  sc.innerHTML = '<option value="">-- Primero seleccione empresa --</option>'; sc.disabled = true;
+  const sd = document.getElementById('evalCandidato');
+  sd.innerHTML = '<option value="">-- Primero seleccione cargo --</option>'; sd.disabled = true;
   document.getElementById('infoCandidatoEval').innerHTML = '';
   document.getElementById('matrizEvaluacion').innerHTML = '';
   currentEvalConfig = null;
@@ -835,112 +722,83 @@ function inicializarEvalCascada() {
 
 function cargarCargosEval() {
   const nit = document.getElementById('evalEmpresa').value;
-  const selCargo = document.getElementById('evalCargo');
-  const selCand = document.getElementById('evalCandidato');
-  selCand.innerHTML = '<option value="">-- Primero seleccione cargo --</option>';
-  selCand.disabled = true;
+  const sc = document.getElementById('evalCargo'), sd = document.getElementById('evalCandidato');
+  sd.innerHTML = '<option value="">-- Primero seleccione cargo --</option>'; sd.disabled = true;
   document.getElementById('infoCandidatoEval').innerHTML = '';
   document.getElementById('matrizEvaluacion').innerHTML = '';
   currentEvalConfig = null;
-  if (!nit) {
-    selCargo.innerHTML = '<option value="">-- Primero seleccione empresa --</option>';
-    selCargo.disabled = true;
-    return;
-  }
   const empresa = empresas.find(e => e.nit === nit);
-  const cargsConCands = empresa.cargos.filter(c => candidatos.some(x => x.nitEmpresa === nit && x.cargo === c.nombre));
-  if (cargsConCands.length === 0) {
-    selCargo.innerHTML = '<option value="">-- Sin candidatos registrados --</option>';
-    selCargo.disabled = true;
-    return;
-  }
-  selCargo.innerHTML = '<option value="">-- Seleccione cargo --</option>';
-  cargsConCands.forEach(c => {
-    const candsCount = candidatos.filter(x => x.nitEmpresa === nit && x.cargo === c.nombre).length;
-    const opt = document.createElement('option');
-    opt.value = c.nombre;
-    opt.textContent = c.nombre + ' (' + candsCount + ' candidato' + (candsCount!==1?'s':'') + ')';
-    selCargo.appendChild(opt);
+  if (!empresa) { sc.innerHTML = '<option value="">-- Primero seleccione empresa --</option>'; sc.disabled = true; return; }
+  const cargos = empresa.cargos.filter(c => candidatos.some(x => x.nitEmpresa === nit && x.cargo === c.nombre));
+  if (!cargos.length) { sc.innerHTML = '<option value="">-- Sin candidatos registrados --</option>'; sc.disabled = true; return; }
+  sc.innerHTML = '<option value="">-- Seleccione cargo --</option>';
+  cargos.forEach(c => {
+    const n = candidatos.filter(x => x.nitEmpresa === nit && x.cargo === c.nombre).length;
+    const o = document.createElement('option'); o.value = c.nombre; o.textContent = c.nombre + ' (' + n + ')';
+    sc.appendChild(o);
   });
-  selCargo.disabled = false;
+  sc.disabled = false;
 }
 
 function cargarCandidatosEval() {
-  const nit = document.getElementById('evalEmpresa').value;
-  const cargo = document.getElementById('evalCargo').value;
-  const selCand = document.getElementById('evalCandidato');
+  const nit = document.getElementById('evalEmpresa').value, cargo = document.getElementById('evalCargo').value;
+  const sd = document.getElementById('evalCandidato');
   document.getElementById('infoCandidatoEval').innerHTML = '';
   document.getElementById('matrizEvaluacion').innerHTML = '';
   currentEvalConfig = null;
-  if (!nit || !cargo) {
-    selCand.innerHTML = '<option value="">-- Primero seleccione cargo --</option>';
-    selCand.disabled = true;
-    return;
-  }
+  if (!nit || !cargo) { sd.innerHTML = '<option value="">-- Primero seleccione cargo --</option>'; sd.disabled = true; return; }
   const cands = candidatos.filter(c => c.nitEmpresa === nit && c.cargo === cargo);
-  if (cands.length === 0) {
-    selCand.innerHTML = '<option value="">-- Sin candidatos --</option>';
-    selCand.disabled = true;
-    return;
-  }
-  selCand.innerHTML = '<option value="">-- Seleccione candidato --</option>';
+  sd.innerHTML = '<option value="">-- Seleccione candidato --</option>';
   cands.forEach(c => {
-    const eval_ = evaluaciones[c.id];
-    const estado = (eval_ && eval_.puntajeTotal > 0) ? ' ✓ (' + eval_.puntajeTotal.toFixed(1) + ' pts)' : '';
-    const opt = document.createElement('option');
-    opt.value = c.id;
-    opt.textContent = c.nombre + ' - CC ' + c.cedula + estado;
-    selCand.appendChild(opt);
+    const ev = evaluaciones[c.id];
+    const t = (ev && ev.puntajeTotal > 0) ? ' ✓ (' + ev.puntajeTotal.toFixed(1) + ' pts)' : '';
+    const o = document.createElement('option'); o.value = c.id; o.textContent = c.nombre + ' - CC ' + c.cedula + t;
+    sd.appendChild(o);
   });
-  selCand.disabled = false;
+  sd.disabled = false;
 }
 
 function cargarEvaluacion() {
   const id = document.getElementById('evalCandidato').value;
-  const cont = document.getElementById('matrizEvaluacion');
-  const infoCont = document.getElementById('infoCandidatoEval');
-  if (!id) { cont.innerHTML = ''; infoCont.innerHTML = ''; currentEvalConfig = null; return; }
-  
+  const cont = document.getElementById('matrizEvaluacion'), info = document.getElementById('infoCandidatoEval');
+  if (!id) { cont.innerHTML = ''; info.innerHTML = ''; currentEvalConfig = null; return; }
   const cand = candidatos.find(c => c.id == id);
   if (!cand) { cont.innerHTML = '<div class="alert alert-danger">Candidato no encontrado</div>'; return; }
-  
   currentEvalConfig = getConfiguracionCargo(cand.cargo);
-  const eval_ = evaluaciones[id] || {};
+  const ev = evaluaciones[id] || {};
 
-  infoCont.innerHTML = '<div class="cascade-info"><strong>👤 Evaluando a:</strong> ' + cand.nombre + ' (CC ' + cand.cedula + ') | <strong>Profesión:</strong> ' + cand.profesion + ' | <strong>Edad:</strong> ' + cand.edad + ' años | <strong>Experiencia:</strong> ' + cand.experiencia + ' años | <strong>Cargo:</strong> ' + cand.cargo + ' en ' + cand.empresa + '</div><details class="guia-entrevista"><summary>📖 Ver Guía de Evaluación y Criterios del Perfil (Clic para desplegar)</summary><div class="guia-content">' + currentEvalConfig.guiaEntrevista + '</div></details>';
+  info.innerHTML = '<div class="cascade-info"><strong>👤</strong> ' + cand.nombre + ' (CC ' + cand.cedula + ') | <strong>Perfil aplicado:</strong> ' + currentEvalConfig.nombre + ' | <strong>Cargo:</strong> ' + cand.cargo + ' en ' + cand.empresa + '</div>' +
+    '<details class="guia-entrevista"><summary>Ver Guía de Evaluación y Criterios del Perfil</summary><div class="guia-content">' + currentEvalConfig.guiaEntrevista + '</div></details>';
 
-  let escalaHtml = '<div class="scale-reference"><h4>📖 Escala de Calificación General</h4><ul>';
-  currentEvalConfig.escala.forEach(item => { escalaHtml += '<li>' + item + '</li>'; });
-  escalaHtml += '</ul></div>';
-
-  let html = '<table class="matrix-table"><thead><tr><th>Competencia</th><th>Peso</th><th>Calificación (1-5)</th><th>Puntaje Ponderado</th></tr></thead><tbody>';
+  let html = '<div class="scale-reference"><h4>📖 Escala de Calificación</h4><ul>';
+  currentEvalConfig.escala.forEach(e => html += '<li>' + e + '</li>');
+  html += '</ul></div><table class="matrix-table"><thead><tr><th>Competencia</th><th>Peso</th><th>Calificación (1-5)</th><th>Puntaje</th></tr></thead><tbody>';
+  const nombres = ['','Deficiente','Bajo','Aceptable','Bueno','Sobresaliente'];
   currentEvalConfig.competencias.forEach((comp, i) => {
-    const calif = eval_.calificaciones ? (eval_.calificaciones[i] || '') : '';
-    const puntaje = calif ? ((calif / 5) * comp.peso).toFixed(2) : '-';
-    const criticaLabel = comp.critica ? ' <span style="color:#e74c3c; font-size:11px">(Crítica, Mín: ' + (comp.minCritica || 3) + ')</span>' : '';
-    html += '<tr><td><strong>' + comp.nombre + '</strong>' + criticaLabel + '</td><td>' + comp.peso + '%</td><td><select onchange="actualizarPuntaje(' + i + ', this.value)" style="width:100%"><option value="">--</option><option value="5" ' + (calif==5?'selected':'') + '>5 - Sobresaliente</option><option value="4" ' + (calif==4?'selected':'') + '>4 - Bueno</option><option value="3" ' + (calif==3?'selected':'') + '>3 - Aceptable</option><option value="2" ' + (calif==2?'selected':'') + '>2 - Bajo</option><option value="1" ' + (calif==1?'selected':'') + '>1 - Deficiente</option></select></td><td id="puntaje-' + i + '">' + puntaje + '</td></tr>';
+    const cal = ev.calificaciones ? (ev.calificaciones[i] || '') : '';
+    const p = cal ? ((cal / 5) * comp.peso).toFixed(2) : '-';
+    const cr = comp.critica ? ' <span style="color:#e74c3c;font-size:11px">(Crítica, mín ' + (comp.minCritica || 3) + ')</span>' : '';
+    let opts = '<option value="">--</option>';
+    [5,4,3,2,1].forEach(v => opts += '<option value="' + v + '"' + (cal == v ? ' selected' : '') + '>' + v + ' - ' + nombres[v] + '</option>');
+    html += '<tr><td><strong>' + comp.nombre + '</strong>' + cr + '</td><td>' + comp.peso + '%</td><td><select onchange="actualizarPuntaje(' + i + ',this.value)">' + opts + '</select></td><td id="puntaje-' + i + '">' + p + '</td></tr>';
   });
-  const total = eval_.puntajeTotal || 0;
-  html += '<tr class="total-row"><td colspan="3"><strong>TOTAL</strong></td><td id="puntajeTotal"><strong>' + total.toFixed(1) + ' / 100</strong></td></tr>';
-  html += '</tbody></table>';
-  
-  cont.innerHTML = escalaHtml + html;
+  html += '<tr class="total-row"><td colspan="3"><strong>TOTAL</strong></td><td id="puntajeTotal"><strong>' + (ev.puntajeTotal || 0).toFixed(1) + ' / 100</strong></td></tr></tbody></table>';
+  cont.innerHTML = html;
 }
 
 function actualizarPuntaje(idx, valor) {
   const id = document.getElementById('evalCandidato').value;
   if (!id || !currentEvalConfig) return;
   if (!evaluaciones[id]) evaluaciones[id] = { calificaciones: new Array(currentEvalConfig.competencias.length).fill(''), puntajeTotal: 0 };
+  if (!evaluaciones[id].calificaciones || evaluaciones[id].calificaciones.length !== currentEvalConfig.competencias.length) {
+    evaluaciones[id].calificaciones = new Array(currentEvalConfig.competencias.length).fill('');
+  }
   evaluaciones[id].calificaciones[idx] = valor ? parseInt(valor) : '';
   let total = 0;
   evaluaciones[id].calificaciones.forEach((v, i) => {
-    if (v) {
-      const p = (v / 5) * currentEvalConfig.competencias[i].peso;
-      total += p;
-      document.getElementById('puntaje-' + i).textContent = p.toFixed(2);
-    } else {
-      document.getElementById('puntaje-' + i).textContent = '-';
-    }
+    const el = document.getElementById('puntaje-' + i);
+    if (v) { const p = (v / 5) * currentEvalConfig.competencias[i].peso; total += p; if (el) el.textContent = p.toFixed(2); }
+    else if (el) el.textContent = '-';
   });
   evaluaciones[id].puntajeTotal = total;
   document.getElementById('puntajeTotal').innerHTML = '<strong>' + total.toFixed(1) + ' / 100</strong>';
@@ -949,596 +807,349 @@ function actualizarPuntaje(idx, valor) {
 function guardarEvaluacion() {
   const id = document.getElementById('evalCandidato').value;
   if (!id) { alert('⚠️ Seleccione un candidato'); return; }
-  const eval_ = evaluaciones[id];
-  if (!eval_ || eval_.calificaciones.some(v => !v)) {
-    alert('⚠️ Debe calificar todas las competencias'); return;
-  }
-  
+  const ev = evaluaciones[id];
+  if (!ev || ev.calificaciones.some(v => !v)) { alert('⚠️ Debe calificar todas las competencias'); return; }
   const cand = candidatos.find(c => c.id == id);
   const config = getConfiguracionCargo(cand.cargo);
-  let alertasCriticas = [];
-  
-  if (config && config.competencias) {
-    config.competencias.forEach((comp, i) => {
-      const umbral = comp.minCritica || 3;
-      if (comp.critica && eval_.calificaciones[i] < umbral) {
-        alertasCriticas.push('• ' + comp.nombre + ' (Nota: ' + eval_.calificaciones[i] + '/5, Mínimo: ' + umbral + ')');
-      }
-    });
-  }
-  
-  if (alertasCriticas.length > 0) {
-    const confirmar = confirm('⚠️ ADVERTENCIA DE COMPETENCIAS CRÍTICAS:\n\n' + alertasCriticas.join('\n') + '\n\n¿Desea guardar la evaluación de todos modos?');
-    if (!confirmar) return;
-  }
-
+  const alertas = [];
+  config.competencias.forEach((comp, i) => {
+    const u = comp.minCritica || 3;
+    if (comp.critica && ev.calificaciones[i] < u) alertas.push('• ' + comp.nombre + ' (' + ev.calificaciones[i] + '/5, mínimo ' + u + ')');
+  });
+  if (alertas.length && !confirm('⚠️ COMPETENCIAS CRÍTICAS BAJO EL MÍNIMO:\n\n' + alertas.join('\n') + '\n\n¿Guardar de todos modos?')) return;
+  ev.fecha = new Date().toISOString();
   guardar();
-  alert('✅ Evaluación guardada para ' + cand.nombre + '. Puntaje: ' + eval_.puntajeTotal.toFixed(1) + '/100');
-  renderCandidatos();
-  cargarCandidatosEval();
+  alert('✅ Evaluación guardada. Puntaje: ' + ev.puntajeTotal.toFixed(1) + '/100');
+  renderCandidatos(); cargarCandidatosEval();
   document.getElementById('evalCandidato').value = id;
 }
 
-// ============ RESULTADOS EN CASCADA ============
+// ============ RESULTADOS ============
 function inicializarResultadosCascada() {
-  const selEmp = document.getElementById('filtroEmpresa');
-  selEmp.innerHTML = '<option value="">-- Seleccione empresa --</option>' + empresas.map(e => '<option value="' + e.nit + '">' + e.nombre + '</option>').join('');
-  document.getElementById('filtroCargo').innerHTML = '<option value="">-- Primero seleccione empresa --</option>';
-  document.getElementById('filtroCargo').disabled = true;
-  document.getElementById('filtroCandidato').innerHTML = '<option value="">-- Primero seleccione cargo --</option>';
-  document.getElementById('filtroCandidato').disabled = true;
+  document.getElementById('filtroEmpresa').innerHTML = '<option value="">-- Seleccione empresa --</option>' + empresas.map(e => '<option value="' + e.nit + '">' + e.nombre + '</option>').join('');
+  const sc = document.getElementById('filtroCargo');
+  sc.innerHTML = '<option value="">-- Primero seleccione empresa --</option>'; sc.disabled = true;
+  const sd = document.getElementById('filtroCandidato');
+  sd.innerHTML = '<option value="">-- Primero seleccione cargo --</option>'; sd.disabled = true;
   document.getElementById('contenidoResultados').innerHTML = '';
 }
 
 function cargarCargosResultados() {
   const nit = document.getElementById('filtroEmpresa').value;
-  const selCargo = document.getElementById('filtroCargo');
-  const selCand = document.getElementById('filtroCandidato');
-  selCand.innerHTML = '<option value="">-- Primero seleccione cargo --</option>';
-  selCand.disabled = true;
+  const sc = document.getElementById('filtroCargo'), sd = document.getElementById('filtroCandidato');
+  sd.innerHTML = '<option value="">-- Primero seleccione cargo --</option>'; sd.disabled = true;
   document.getElementById('contenidoResultados').innerHTML = '';
-  if (!nit) {
-    selCargo.innerHTML = '<option value="">-- Primero seleccione empresa --</option>';
-    selCargo.disabled = true;
-    return;
-  }
   const empresa = empresas.find(e => e.nit === nit);
-  const cargsConCands = empresa.cargos.filter(c => candidatos.some(x => x.nitEmpresa === nit && x.cargo === c.nombre));
-  if (cargsConCands.length === 0) {
-    selCargo.innerHTML = '<option value="">-- Sin candidatos --</option>';
-    selCargo.disabled = true;
-    return;
-  }
-  selCargo.innerHTML = '<option value="">-- Seleccione cargo --</option>';
-  cargsConCands.forEach(c => {
-    const candsCount = candidatos.filter(x => x.nitEmpresa === nit && x.cargo === c.nombre).length;
-    const opt = document.createElement('option');
-    opt.value = c.nombre;
-    opt.textContent = c.nombre + ' (' + candsCount + ' candidato' + (candsCount!==1?'s':'') + ')';
-    selCargo.appendChild(opt);
+  if (!empresa) { sc.innerHTML = '<option value="">-- Primero seleccione empresa --</option>'; sc.disabled = true; return; }
+  const cargos = empresa.cargos.filter(c => candidatos.some(x => x.nitEmpresa === nit && x.cargo === c.nombre));
+  if (!cargos.length) { sc.innerHTML = '<option value="">-- Sin candidatos --</option>'; sc.disabled = true; return; }
+  sc.innerHTML = '<option value="">-- Seleccione cargo --</option>';
+  cargos.forEach(c => {
+    const n = candidatos.filter(x => x.nitEmpresa === nit && x.cargo === c.nombre).length;
+    const o = document.createElement('option'); o.value = c.nombre; o.textContent = c.nombre + ' (' + n + ')';
+    sc.appendChild(o);
   });
-  selCargo.disabled = false;
+  sc.disabled = false;
 }
 
 function cargarCandidatosResultados() {
-  const nit = document.getElementById('filtroEmpresa').value;
-  const cargo = document.getElementById('filtroCargo').value;
-  const selCand = document.getElementById('filtroCandidato');
+  const nit = document.getElementById('filtroEmpresa').value, cargo = document.getElementById('filtroCargo').value;
+  const sd = document.getElementById('filtroCandidato');
   document.getElementById('contenidoResultados').innerHTML = '';
-  if (!nit || !cargo) {
-    selCand.innerHTML = '<option value="">-- Primero seleccione cargo --</option>';
-    selCand.disabled = true;
-    return;
-  }
-  const cands = candidatos.filter(c => c.nitEmpresa === nit && c.cargo === cargo);
-  const evaluados = cands.filter(c => evaluaciones[c.id] && evaluaciones[c.id].puntajeTotal > 0);
-  if (evaluados.length === 0) {
-    selCand.innerHTML = '<option value="">-- Sin candidatos evaluados --</option>';
-    selCand.disabled = true;
-    return;
-  }
-  evaluados.sort((a, b) => evaluaciones[b.id].puntajeTotal - evaluaciones[a.id].puntajeTotal);
-  selCand.innerHTML = '<option value="">-- Seleccione candidato --</option>';
-  evaluados.forEach((c, i) => {
-    const eval_ = evaluaciones[c.id];
-    const sem = obtenerSemaforo(eval_.puntajeTotal);
-    const opt = document.createElement('option');
-    opt.value = c.id;
-    opt.textContent = (i+1) + '. ' + c.nombre + ' - ' + eval_.puntajeTotal.toFixed(1) + ' pts (' + sem.texto + ')';
-    selCand.appendChild(opt);
+  if (!nit || !cargo) { sd.innerHTML = '<option value="">-- Primero seleccione cargo --</option>'; sd.disabled = true; return; }
+  const ev = candidatos.filter(c => c.nitEmpresa === nit && c.cargo === cargo && evaluaciones[c.id] && evaluaciones[c.id].puntajeTotal > 0);
+  if (!ev.length) { sd.innerHTML = '<option value="">-- Sin candidatos evaluados --</option>'; sd.disabled = true; return; }
+  ev.sort((a, b) => evaluaciones[b.id].puntajeTotal - evaluaciones[a.id].puntajeTotal);
+  sd.innerHTML = '<option value="">-- Seleccione candidato --</option>';
+  ev.forEach((c, i) => {
+    const p = evaluaciones[c.id].puntajeTotal;
+    const o = document.createElement('option'); o.value = c.id;
+    o.textContent = (i + 1) + '. ' + c.nombre + ' - ' + p.toFixed(1) + ' pts (' + obtenerSemaforo(p).texto + ')';
+    sd.appendChild(o);
   });
-  selCand.disabled = false;
+  sd.disabled = false;
 }
 
-// ============ FUNCIÓN PRINCIPAL DE RESULTADOS CON MANEJO DE ERRORES ============
 function mostrarResultados() {
+  const cont = document.getElementById('contenidoResultados');
   try {
     const nit = document.getElementById('filtroEmpresa').value;
     const cargo = document.getElementById('filtroCargo').value;
     const candId = document.getElementById('filtroCandidato').value;
-    const cont = document.getElementById('contenidoResultados');
-
-    if (!nit || !cargo || !candId) { 
-      cont.innerHTML = '<div class="alert alert-warning">Seleccione empresa, cargo y candidato</div>'; 
-      return; 
-    }
-
+    if (!nit || !cargo || !candId) { cont.innerHTML = ''; return; }
     const empresa = empresas.find(e => e.nit === nit);
-    if (!empresa) { cont.innerHTML = '<div class="alert alert-danger">Empresa no encontrada</div>'; return; }
-    
+    if (!empresa) throw new Error('Empresa no encontrada');
     const cargoObj = empresa.cargos.find(c => c.nombre === cargo);
-    if (!cargoObj) { cont.innerHTML = '<div class="alert alert-danger">Cargo no encontrado</div>'; return; }
-    
+    if (!cargoObj) throw new Error('Cargo no encontrado');
     const cands = candidatos.filter(c => c.nitEmpresa === nit && c.cargo === cargo);
-    const evaluados = cands
-      .filter(c => evaluaciones[c.id] && evaluaciones[c.id].puntajeTotal > 0 && evaluaciones[c.id].calificaciones)
-      .map(c => ({ ...c, eval: evaluaciones[c.id] }))
+    const evaluados = cands.filter(c => evaluaciones[c.id] && evaluaciones[c.id].puntajeTotal > 0 && evaluaciones[c.id].calificaciones)
+      .map(c => Object.assign({}, c, { eval: evaluaciones[c.id] }))
       .sort((a, b) => b.eval.puntajeTotal - a.eval.puntajeTotal);
-
-    if (evaluados.length === 0) {
-      cont.innerHTML = '<div class="alert alert-warning">No hay candidatos evaluados para este cargo</div>';
-      return;
-    }
-
-    const candidatoSeleccionado = evaluados.find(c => c.id == candId);
-    if (!candidatoSeleccionado) {
-      cont.innerHTML = '<div class="alert alert-warning">Candidato no encontrado. Seleccione otro.</div>';
-      return;
-    }
-
-    // Validar que el candidato tenga calificaciones completas
-    if (!candidatoSeleccionado.eval.calificaciones || candidatoSeleccionado.eval.calificaciones.length === 0) {
-      cont.innerHTML = '<div class="alert alert-danger">El candidato no tiene calificaciones completas. Vuelva a evaluarlo.</div>';
-      return;
-    }
-
-    const config = getConfiguracionCargo(candidatoSeleccionado.cargo);
-    if (!config || !config.competencias) {
-      cont.innerHTML = '<div class="alert alert-danger">Configuración del cargo no encontrada</div>';
-      return;
-    }
-
+    if (!evaluados.length) { cont.innerHTML = '<div class="alert alert-warning">No hay candidatos evaluados</div>'; return; }
+    const sel = evaluados.find(c => c.id == candId);
+    if (!sel) { cont.innerHTML = '<div class="alert alert-warning">Candidato no encontrado</div>'; return; }
+    const config = getConfiguracionCargo(sel.cargo);
+    if (!config || !config.competencias) throw new Error('Configuración de perfil no encontrada');
     const posicion = evaluados.findIndex(c => c.id == candId) + 1;
-    const decision = obtenerDecision(candidatoSeleccionado.eval.puntajeTotal, candidatoSeleccionado.cargo);
-    const sem = obtenerSemaforo(candidatoSeleccionado.eval.puntajeTotal);
+    const sem = obtenerSemaforo(sel.eval.puntajeTotal);
 
-    // Calcular promedios con validación
     const promedios = config.competencias.map((comp, i) => {
-      const suma = evaluados.reduce((acc, c) => {
-        const val = (c.eval.calificaciones && c.eval.calificaciones[i]) ? c.eval.calificaciones[i] : 0;
-        return acc + val;
-      }, 0);
-      return evaluados.length > 0 ? suma / evaluados.length : 0;
+      const s = evaluados.reduce((a, c) => a + (Number(c.eval.calificaciones[i]) || 0), 0);
+      return s / evaluados.length;
     });
 
-    // Alertas de competencias críticas
-    let alertasCriticasHtml = '';
-    const criticasBajas = config.competencias.filter((comp, i) => {
-      const umbral = comp.minCritica || 3;
-      return comp.critica && candidatoSeleccionado.eval.calificaciones[i] < umbral;
-    });
-    if (criticasBajas.length > 0) {
-      alertasCriticasHtml = '<div class="alert alert-warning" style="margin-bottom: 20px;"><strong>⚠️ ALERTA DE COMPETENCIAS CRÍTICAS:</strong><br>El candidato presenta calificaciones inferiores al mínimo requerido.<ul style="margin-top: 8px; margin-bottom: 0;">';
-      criticasBajas.forEach(c => {
-        const idx = config.competencias.findIndex(comp => comp.nombre === c.nombre);
-        const umbral = c.minCritica || 3;
-        alertasCriticasHtml += '<li><strong>' + c.nombre + '</strong>: ' + candidatoSeleccionado.eval.calificaciones[idx] + '/5 (Mínimo: ' + umbral + ')</li>';
+    let alertas = '';
+    const bajas = config.competencias.filter((comp, i) => comp.critica && sel.eval.calificaciones[i] < (comp.minCritica || 3));
+    if (bajas.length) {
+      alertas = '<div class="alert alert-warning"><strong>⚠️ ALERTA DE COMPETENCIAS CRÍTICAS:</strong><ul style="margin-top:8px">';
+      bajas.forEach(c => {
+        const i = config.competencias.findIndex(x => x.nombre === c.nombre);
+        alertas += '<li><strong>' + c.nombre + '</strong>: ' + sel.eval.calificaciones[i] + '/5 (mínimo ' + (c.minCritica || 3) + ')</li>';
       });
-      alertasCriticasHtml += '</ul></div>';
+      alertas += '</ul></div>';
     }
 
-    // PODIO
-    let podiumHtml = '<h3 style="color:#2a5298; margin:20px 0 10px">🏆 Podio General</h3><div class="podium">';
-    const medals = ['🥇','🥈','🥉'];
-    const classes = ['gold','silver','bronze'];
+    let podium = '<h3 style="color:#2a5298;margin:20px 0 10px">🏆 Podio General</h3><div class="podium">';
+    const med = ['🥇','🥈','🥉'], cls = ['gold','silver','bronze'];
     evaluados.slice(0, 3).forEach((c, i) => {
-      const cSem = obtenerSemaforo(c.eval.puntajeTotal);
-      const isSelected = c.id == candId;
-      podiumHtml += '<div class="podium-card ' + classes[i] + ' ' + (isSelected ? 'selected-cand' : '') + '"><div class="medal">' + medals[i] + (isSelected ? ' 👈' : '') + '</div><h3>' + c.nombre + '</h3><div class="podium-score" style="color:' + cSem.color + '">' + c.eval.puntajeTotal.toFixed(1) + '</div><p><strong>' + c.profesion + '</strong></p><p>' + c.edad + ' años | ' + c.experiencia + ' años exp.</p><p>CC: ' + c.cedula + '</p><div style="margin-top:10px">' + obtenerBadgeDecision(c.eval.puntajeTotal, c.cargo) + '</div></div>';
+      const s = obtenerSemaforo(c.eval.puntajeTotal);
+      podium += '<div class="podium-card ' + cls[i] + (c.id == candId ? ' selected-cand' : '') + '"><div class="medal">' + med[i] + (c.id == candId ? ' 👈' : '') + '</div><h3>' + c.nombre + '</h3><div class="podium-score" style="color:' + s.color + '">' + c.eval.puntajeTotal.toFixed(1) + '</div><p><strong>' + c.profesion + '</strong></p><p>' + c.edad + ' años | ' + c.experiencia + ' años exp.</p><div style="margin-top:10px">' + obtenerBadgeDecision(c.eval.puntajeTotal, c.cargo) + '</div></div>';
     });
-    podiumHtml += '</div>';
+    podium += '</div>';
 
-    // TABLA DE RANKING
-    let tablaHtml = '<h3 style="color:#2a5298; margin:20px 0 10px">📋 Ranking Completo</h3><table><thead><tr><th>#</th><th>Candidato</th><th>Profesión</th><th>Experiencia</th><th>Puntaje</th><th>Semáforo</th><th>Decisión</th></tr></thead><tbody>';
+    let tabla = '<h3 style="color:#2a5298;margin:20px 0 10px">📋 Ranking Completo</h3><table><thead><tr><th>#</th><th>Candidato</th><th>Profesión</th><th>Exp.</th><th>Puntaje</th><th>Semáforo</th><th>Decisión</th></tr></thead><tbody>';
     evaluados.forEach((c, i) => {
-      const cSem = obtenerSemaforo(c.eval.puntajeTotal);
-      const highlight = c.id == candId ? 'style="background:#fff9e6 !important; font-weight:700"' : '';
-      tablaHtml += '<tr ' + highlight + '><td><strong>' + (i+1) + '</strong></td><td>' + c.nombre + (c.id==candId?' 👈':'') + '<br><small>CC ' + c.cedula + '</small></td><td>' + c.profesion + '</td><td>' + c.experiencia + ' años</td><td><strong>' + c.eval.puntajeTotal.toFixed(1) + '</strong></td><td><span class="traffic-light ' + cSem.clase + '"></span>' + cSem.texto + '</td><td>' + obtenerBadgeDecision(c.eval.puntajeTotal, c.cargo) + '</td></tr>';
+      const s = obtenerSemaforo(c.eval.puntajeTotal);
+      tabla += '<tr' + (c.id == candId ? ' style="background:#fff9e6;font-weight:700"' : '') + '><td>' + (i + 1) + '</td><td>' + c.nombre + (c.id == candId ? ' 👈' : '') + '<br><small>CC ' + c.cedula + '</small></td><td>' + c.profesion + '</td><td>' + c.experiencia + ' años</td><td><strong>' + c.eval.puntajeTotal.toFixed(1) + '</strong></td><td><span class="traffic-light ' + s.clase + '"></span>' + s.texto + '</td><td>' + obtenerBadgeDecision(c.eval.puntajeTotal, c.cargo) + '</td></tr>';
     });
-    tablaHtml += '</tbody></table>';
+    tabla += '</tbody></table>';
 
-    // GRÁFICA
-    const chartHtml = '<div class="chart-container"><h3>📈 Análisis Radial Comparativo: ' + candidatoSeleccionado.nombre + '</h3><div class="chart-wrapper"><canvas id="radarChart"></canvas></div></div>';
+    const detalle = '<div class="candidate-selector-box"><h4>🎯 Candidato Seleccionado</h4><div class="candidate-detail-card">' +
+      '<div><strong>Nombre</strong>' + sel.nombre + '</div><div><strong>Cédula</strong>' + sel.cedula + '</div>' +
+      '<div><strong>Profesión</strong>' + sel.profesion + '</div><div><strong>Edad</strong>' + sel.edad + ' años</div>' +
+      '<div><strong>Experiencia</strong>' + sel.experiencia + ' años</div><div><strong>Teléfono</strong>' + sel.telefono + '</div>' +
+      '<div><strong>Correo</strong>' + sel.correo + '</div><div><strong>Empresa</strong>' + sel.empresa + '</div>' +
+      '<div><strong>Cargo</strong>' + sel.cargo + '</div><div><strong>Perfil</strong>' + config.nombre + '</div>' +
+      '<div><strong>Puntaje</strong><span style="color:' + sem.color + ';font-weight:700;font-size:16px">' + sel.eval.puntajeTotal.toFixed(1) + '/100</span></div>' +
+      '<div><strong>Posición</strong>#' + posicion + ' de ' + evaluados.length + '</div></div></div>';
 
-    // Tarjeta de datos
-    const detailCard = '<div class="candidate-selector-box"><h4>🎯 Candidato Seleccionado para Análisis</h4><div class="candidate-detail-card"><div><strong>Nombre</strong>' + candidatoSeleccionado.nombre + '</div><div><strong>Cédula</strong>' + candidatoSeleccionado.cedula + '</div><div><strong>Profesión</strong>' + candidatoSeleccionado.profesion + '</div><div><strong>Edad</strong>' + candidatoSeleccionado.edad + ' años</div><div><strong>Experiencia</strong>' + candidatoSeleccionado.experiencia + ' años</div><div><strong>Teléfono</strong>' + candidatoSeleccionado.telefono + '</div><div><strong>Correo</strong>' + candidatoSeleccionado.correo + '</div><div><strong>Dirección</strong>' + candidatoSeleccionado.direccion + '</div><div><strong>Empresa</strong>' + candidatoSeleccionado.empresa + '</div><div><strong>Cargo</strong>' + candidatoSeleccionado.cargo + '</div><div><strong>Puntaje</strong><span style="color:' + sem.color + '; font-weight:700; font-size:16px">' + candidatoSeleccionado.eval.puntajeTotal.toFixed(1) + '/100</span></div><div><strong>Posición</strong>#' + posicion + ' de ' + evaluados.length + '</div></div></div>';
+    const decision = obtenerDecision(sel.eval.puntajeTotal, sel.cargo);
+    const colorDec = decision.clase === 'decision-hire' ? '#d4edda' : decision.clase === 'decision-no' ? '#f8d7da' : decision.clase === 'decision-reserve' ? '#fff3cd' : '#d1ecf1';
+    const resumen = '<div class="summary-box"><h3>📝 Análisis: ' + sel.nombre + '</h3>' +
+      '<div style="background:' + colorDec + ';padding:15px;border-radius:8px;margin-bottom:15px;font-weight:600">' + decision.texto + '</div>' +
+      '<p><strong>Análisis individual:</strong> ' + generarAnalisis(sel) + '</p>' +
+      '<p><strong>Competencias destacadas:</strong> ' + obtenerFortalezas(sel.eval, sel.cargo) + '</p>' +
+      '<p><strong>Áreas de mejora:</strong> ' + obtenerDebilidades(sel.eval, sel.cargo) + '</p></div>';
 
-    // RESUMEN
-    const resumenHtml = '<div class="summary-box"><h3>📝 Análisis Personalizado: ' + candidatoSeleccionado.nombre + '</h3><p><strong>Puntaje Total:</strong> ' + candidatoSeleccionado.eval.puntajeTotal.toFixed(1) + ' / 100 puntos | <strong>Posición:</strong> #' + posicion + ' de ' + evaluados.length + ' candidatos</p><p><strong>Análisis individual:</strong> ' + generarAnalisis(candidatoSeleccionado) + '</p><p><strong>Competencias destacadas:</strong> ' + obtenerFortalezas(candidatoSeleccionado.eval, candidatoSeleccionado.cargo) + '</p><p><strong>Áreas de mejora:</strong> ' + obtenerDebilidades(candidatoSeleccionado.eval, candidatoSeleccionado.cargo) + '</p></div>';
+    const chart = '<div class="chart-container"><h3>📈 Análisis Radial: ' + sel.nombre + '</h3><div class="chart-wrapper"><canvas id="radarChart"></canvas></div></div>';
+    const acciones = '<div style="display:flex;justify-content:center;margin-top:30px;flex-wrap:wrap;gap:10px">' +
+      '<button class="btn btn-success" onclick="finalizarProceso(\'' + nit + '\',\'' + cargo.replace(/'/g, "\\'") + '\')">✅ Finalizar Proceso</button>' +
+      '<button class="btn btn-warning" onclick="reiniciarAnalisis(\'' + nit + '\',\'' + cargo.replace(/'/g, "\\'") + '\')">🔄 Nuevo Análisis</button>' +
+      '<button class="btn btn-pdf" onclick="generarPDF(\'' + nit + '\',\'' + cargo.replace(/'/g, "\\'") + '\',' + candId + ')">📄 Descargar PDF</button></div>';
 
-    // BOTONES
-    const accionesHtml = '<div style="display:flex; justify-content:center; margin-top:30px; flex-wrap:wrap; gap:10px"><button class="btn btn-success" onclick="finalizarProceso(\'' + nit + '\', \'' + cargo + '\')">✅ Finalizar Proceso</button><button class="btn btn-warning" onclick="reiniciarAnalisis(\'' + nit + '\', \'' + cargo + '\')">🔄 Nuevo Análisis</button><button class="btn btn-pdf" onclick="generarPDF(\'' + nit + '\', \'' + cargo + '\', ' + candId + ')">📄 Descargar PDF</button></div>';
+    cont.innerHTML = '<div class="alert alert-info"><strong>📌 Vacante:</strong> ' + cargo + ' en <strong>' + empresa.nombre + '</strong> | <strong>Perfil:</strong> ' + config.nombre + ' | <strong>Evaluados:</strong> ' + evaluados.length + ' de ' + cands.length + '</div>' +
+      alertas + detalle + podium + tabla + chart + resumen + acciones;
 
-    cont.innerHTML = '<div class="alert alert-info"><strong>📌 Vacante:</strong> ' + cargo + ' en <strong>' + empresa.nombre + '</strong> | <strong>Vacantes:</strong> ' + cargoObj.vacantes + ' | <strong>Candidatos evaluados:</strong> ' + evaluados.length + ' de ' + cands.length + '</div>' + alertasCriticasHtml + detailCard + podiumHtml + tablaHtml + chartHtml + resumenHtml + accionesHtml;
-
-    setTimeout(() => dibujarRadar(candidatoSeleccionado, evaluados, promedios), 100);
-    
-  } catch (error) {
-    console.error('Error en mostrarResultados:', error);
-    document.getElementById('contenidoResultados').innerHTML = '<div class="alert alert-danger"><strong>❌ Error al generar resultados:</strong> ' + error.message + '<br><small>Revise la consola del navegador (F12) para más detalles.</small></div>';
+    setTimeout(() => dibujarRadar(sel, evaluados, promedios), 120);
+  } catch (err) {
+    console.error('Error en mostrarResultados:', err);
+    cont.innerHTML = '<div class="alert alert-danger"><strong>❌ Error:</strong> ' + err.message + '<br><small>Abra la consola (F12) para más detalles.</small></div>';
   }
 }
 
-function obtenerDecision(puntaje, nombreCargo) {
-  const config = getConfiguracionCargo(nombreCargo);
-  const interp = config.interpretacion.find(i => puntaje >= i.min && puntaje <= i.max) || config.interpretacion[config.interpretacion.length - 1];
-  return { texto: interp.texto, clase: interp.clase };
+function obtenerDecision(p, cargo) {
+  const cfg = getConfiguracionCargo(cargo);
+  const i = cfg.interpretacion.find(x => p >= x.min && p <= x.max) || cfg.interpretacion[cfg.interpretacion.length - 1];
+  return { texto: i.texto, clase: i.clase };
 }
 
-function obtenerBadgeDecision(puntaje, nombreCargo) {
-  const config = getConfiguracionCargo(nombreCargo);
-  const interp = config.interpretacion.find(i => puntaje >= i.min && puntaje <= i.max) || config.interpretacion[config.interpretacion.length - 1];
-  if (interp.clase === 'decision-hire') return '<span class="badge badge-success">Altamente Recomendado</span>';
-  if (interp.clase === 'decision-recommend') return '<span class="badge badge-info">Recomendado</span>';
-  if (interp.clase === 'decision-reserve') return '<span class="badge badge-warning">Con Plan de Desarrollo</span>';
+function obtenerBadgeDecision(p, cargo) {
+  const c = obtenerDecision(p, cargo).clase;
+  if (c === 'decision-hire') return '<span class="badge badge-success">Altamente Recomendado</span>';
+  if (c === 'decision-recommend') return '<span class="badge badge-info">Recomendado</span>';
+  if (c === 'decision-reserve') return '<span class="badge badge-warning">Con Plan de Desarrollo</span>';
   return '<span class="badge badge-danger">No Recomendado</span>';
 }
 
 function generarAnalisis(cand) {
-  const p = cand.eval.puntajeTotal;
-  const exp = cand.experiencia;
-  const config = getConfiguracionCargo(cand.cargo);
-  const criticasBajas = config.competencias.filter((comp, i) => {
-    const umbral = comp.minCritica || 3;
-    return comp.critica && cand.eval.calificaciones[i] < umbral;
-  });
-  
-  let analisisBase = "";
-  if (criticasBajas.length > 0) {
-    analisisBase += '⚠️ A pesar de un puntaje de ' + p + ', hay brechas en competencias críticas (' + criticasBajas.map(c => c.nombre).join(', ') + '). ';
-  }
-
-  if (p >= 90) return analisisBase + 'Perfil excepcional con ' + exp + ' años de experiencia. Evidencia liderazgo estratégico y capacidad para generar resultados medibles.';
-  if (p >= 80) return analisisBase + 'Perfil sólido con ' + exp + ' años de experiencia. Dominio en la mayoría de competencias. Curva de adaptación corta.';
-  if (p >= 70) return analisisBase + 'Candidato con potencial y ' + exp + ' años de experiencia. Presenta fortalezas claras pero también brechas que requieren validación.';
-  if (p >= 60) return analisisBase + 'Perfil con conocimientos básicos y ' + exp + ' años de experiencia. Podría desempeñarse mejor en roles de ejecución.';
-  return analisisBase + 'No evidencia las competencias críticas requeridas. A pesar de ' + exp + ' años de experiencia, las respuestas no demuestran capacidad para el puesto.';
+  const p = cand.eval.puntajeTotal, exp = cand.experiencia, cfg = getConfiguracionCargo(cand.cargo);
+  const bajas = cfg.competencias.filter((c, i) => c.critica && cand.eval.calificaciones[i] < (c.minCritica || 3));
+  let base = '';
+  if (bajas.length) base = '⚠️ Con un puntaje de ' + p.toFixed(1) + ', presenta brechas en competencias críticas (' + bajas.map(c => c.nombre).join(', ') + '), lo que representa riesgo operativo. ';
+  if (p >= 90) return base + 'Perfil excepcional con ' + exp + ' años de experiencia. Dominio integral de las competencias, autonomía y resultados medibles.';
+  if (p >= 80) return base + 'Perfil sólido con ' + exp + ' años de experiencia. Cumple ampliamente; curva de adaptación corta.';
+  if (p >= 70) return base + 'Candidato con potencial y ' + exp + ' años de experiencia. Fortalezas claras con brechas que requieren acompañamiento.';
+  if (p >= 60) return base + 'Conocimientos básicos y ' + exp + ' años de experiencia. Requiere capacitación importante antes de asumir el rol con autonomía.';
+  return base + 'No evidencia las competencias requeridas. Sus ' + exp + ' años de experiencia no se reflejan en dominio del cargo.';
 }
 
-function obtenerFortalezas(eval_, nombreCargo) {
-  const config = getConfiguracionCargo(nombreCargo);
-  const ordenadas = config.competencias.map((c, i) => ({ nombre: c.nombre, calif: eval_.calificaciones[i] }))
-    .filter(x => x.calif >= 4)
-    .sort((a, b) => b.calif - a.calif);
-  return ordenadas.length ? ordenadas.map(x => x.nombre + ' (' + x.calif + '/5)').join(', ') : 'No se identificaron fortalezas destacadas';
+function obtenerFortalezas(ev, cargo) {
+  const cfg = getConfiguracionCargo(cargo);
+  const l = cfg.competencias.map((c, i) => ({ n: c.nombre, v: ev.calificaciones[i] })).filter(x => x.v >= 4).sort((a, b) => b.v - a.v);
+  return l.length ? l.map(x => x.n + ' (' + x.v + '/5)').join(', ') : 'No se identificaron fortalezas destacadas';
 }
 
-function obtenerDebilidades(eval_, nombreCargo) {
-  const config = getConfiguracionCargo(nombreCargo);
-  const ordenadas = config.competencias.map((c, i) => ({ nombre: c.nombre, calif: eval_.calificaciones[i] }))
-    .filter(x => x.calif <= 3)
-    .sort((a, b) => a.calif - b.calif);
-  return ordenadas.length ? ordenadas.map(x => x.nombre + ' (' + x.calif + '/5)').join(', ') : 'No se identificaron debilidades significativas';
+function obtenerDebilidades(ev, cargo) {
+  const cfg = getConfiguracionCargo(cargo);
+  const l = cfg.competencias.map((c, i) => ({ n: c.nombre, v: ev.calificaciones[i] })).filter(x => x.v <= 3).sort((a, b) => a.v - b.v);
+  return l.length ? l.map(x => x.n + ' (' + x.v + '/5)').join(', ') : 'No se identificaron debilidades significativas';
 }
 
-let radarChartInstance = null;
-function dibujarRadar(candSeleccionado, evaluados, promedios) {
+function dibujarRadar(sel, evaluados, promedios) {
   try {
     const canvas = document.getElementById('radarChart');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (radarChartInstance) radarChartInstance.destroy();
-    
-    const config = getConfiguracionCargo(candSeleccionado.cargo);
-    
-    // Validar calificaciones
-    const calificacionesCand = candSeleccionado.eval.calificaciones.map(c => (typeof c === 'number' && c > 0) ? c : 0);
-    const promediosValidos = promedios.map(p => (typeof p === 'number' && !isNaN(p)) ? p : 0);
-    
+    if (!canvas || typeof Chart === 'undefined') return;
+    if (radarChartInstance) { radarChartInstance.destroy(); radarChartInstance = null; }
+    const cfg = getConfiguracionCargo(sel.cargo);
+    const num = a => a.map(v => (typeof v === 'number' && !isNaN(v)) ? v : 0);
     const datasets = [
-      {
-        label: candSeleccionado.nombre + ' (Seleccionado)',
-        data: calificacionesCand,
-        backgroundColor: 'rgba(42, 82, 152, 0.3)',
-        borderColor: '#2a5298',
-        borderWidth: 3,
-        pointBackgroundColor: '#2a5298',
-        pointBorderColor: '#fff',
-        pointRadius: 6
-      },
-      {
-        label: 'Promedio del grupo',
-        data: promediosValidos,
-        backgroundColor: 'rgba(149, 165, 166, 0.2)',
-        borderColor: '#95a5a6',
-        borderWidth: 2,
-        borderDash: [5, 5],
-        pointBackgroundColor: '#95a5a6',
-        pointBorderColor: '#fff',
-        pointRadius: 4
-      }
+      { label: sel.nombre, data: num(sel.eval.calificaciones), backgroundColor: 'rgba(42,82,152,.3)', borderColor: '#2a5298', borderWidth: 3, pointBackgroundColor: '#2a5298', pointRadius: 5 },
+      { label: 'Promedio del grupo', data: num(promedios), backgroundColor: 'rgba(149,165,166,.2)', borderColor: '#95a5a6', borderWidth: 2, borderDash: [5,5], pointRadius: 3 }
     ];
-
-    if (evaluados.length > 1 && evaluados[0].id !== candSeleccionado.id) {
-      const calificacionesLider = evaluados[0].eval.calificaciones.map(c => (typeof c === 'number' && c > 0) ? c : 0);
-      datasets.push({
-        label: evaluados[0].nombre + ' (Líder)',
-        data: calificacionesLider,
-        backgroundColor: 'rgba(241, 196, 15, 0.15)',
-        borderColor: '#f1c40f',
-        borderWidth: 2,
-        pointBackgroundColor: '#f1c40f',
-        pointBorderColor: '#fff',
-        pointRadius: 4
-      });
+    if (evaluados.length > 1 && evaluados[0].id !== sel.id) {
+      datasets.push({ label: evaluados[0].nombre + ' (Líder)', data: num(evaluados[0].eval.calificaciones), backgroundColor: 'rgba(241,196,15,.15)', borderColor: '#f1c40f', borderWidth: 2, pointRadius: 3 });
     }
-
-    radarChartInstance = new Chart(ctx, {
+    radarChartInstance = new Chart(canvas.getContext('2d'), {
       type: 'radar',
-      data: {
-        labels: config.competencias.map(c => c.nombre),
-        datasets: datasets
-      },
-      options: {
-        responsive: true,
-        scales: {
-          r: {
-            beginAtZero: true,
-            max: 5,
-            ticks: { stepSize: 1, font: { size: 11 } },
-            pointLabels: { font: { size: 12, weight: '600' } }
-          }
-        },
-        plugins: {
-          legend: { position: 'top', labels: { font: { size: 13, weight: '600' } } }
-        }
-      }
+      data: { labels: cfg.competencias.map(c => c.nombre.length > 28 ? c.nombre.substring(0, 26) + '…' : c.nombre), datasets },
+      options: { responsive: true, scales: { r: { beginAtZero: true, max: 5, ticks: { stepSize: 1 } } }, plugins: { legend: { position: 'top' } } }
     });
-  } catch (error) {
-    console.error('Error al dibujar radar:', error);
-  }
+  } catch (e) { console.error('Error al dibujar radar:', e); }
 }
 
-// ============ GENERAR PDF ============
+// ============ PDF ============
 async function generarPDF(nit, cargo, candId) {
+  const btn = event.target;
+  const txt = btn.innerHTML;
+  btn.innerHTML = '⏳ Generando...'; btn.disabled = true;
   try {
-    const btn = event.target;
-    const originalText = btn.innerHTML;
-    btn.innerHTML = '⏳ Generando PDF...';
-    btn.disabled = true;
-
     const { jsPDF } = window.jspdf;
     const pdf = new jsPDF('p', 'mm', 'letter');
-    const pageWidth = pdf.internal.pageSize.getWidth();
-    
-    const empresa = empresas.find(e => e.nit === nit);
+    const W = pdf.internal.pageSize.getWidth();
     const cands = candidatos.filter(c => c.nitEmpresa === nit && c.cargo === cargo);
     const evaluados = cands.filter(c => evaluaciones[c.id] && evaluaciones[c.id].puntajeTotal > 0)
-      .map(c => ({ ...c, eval: evaluaciones[c.id] }))
+      .map(c => Object.assign({}, c, { eval: evaluaciones[c.id] }))
       .sort((a, b) => b.eval.puntajeTotal - a.eval.puntajeTotal);
+    const sel = evaluados.find(c => c.id == candId);
+    if (!sel) throw new Error('Candidato no encontrado');
+    const cfg = getConfiguracionCargo(sel.cargo);
+    const pos = evaluados.findIndex(c => c.id == candId) + 1;
+    const prom = cfg.competencias.map((c, i) => evaluados.reduce((a, x) => a + (Number(x.eval.calificaciones[i]) || 0), 0) / evaluados.length);
+    const promTot = evaluados.reduce((a, c) => a + c.eval.puntajeTotal, 0) / evaluados.length;
 
-    const candidatoSeleccionado = evaluados.find(c => c.id == candId);
-    if (!candidatoSeleccionado) throw new Error('Candidato no encontrado');
-
-    const config = getConfiguracionCargo(candidatoSeleccionado.cargo);
-    const posicion = evaluados.findIndex(c => c.id == candId) + 1;
-    const fecha = new Date().toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' });
-    
-    const promedios = config.competencias.map((comp, i) => {
-      const suma = evaluados.reduce((acc, c) => acc + (c.eval.calificaciones[i] || 0), 0);
-      return evaluados.length > 0 ? suma / evaluados.length : 0;
-    });
-    const promTotal = evaluados.reduce((acc, c) => acc + c.eval.puntajeTotal, 0) / evaluados.length;
-
-    let yPos = 15;
-
-    pdf.setFillColor(10, 37, 64);
-    pdf.rect(0, 0, pageWidth, 35, 'F');
-    pdf.setFillColor(30, 60, 114);
-    pdf.rect(0, 15, pageWidth, 20, 'F');
-
-    pdf.setTextColor(255, 255, 255);
-    pdf.setFontSize(16);
-    pdf.setFont('helvetica', 'bold');
-    pdf.text('AVANT, CONSULTORIA DE TALENTO HUMANO', pageWidth / 2, 12, { align: 'center' });
-    pdf.setFontSize(10);
-    pdf.setFont('helvetica', 'normal');
-    pdf.text('Sistema de Analisis de Perfiles de Candidatos', pageWidth / 2, 20, { align: 'center' });
-    pdf.setFontSize(9);
-    pdf.text('Reporte generado: ' + fecha, pageWidth / 2, 28, { align: 'center' });
-
-    yPos = 42;
-    pdf.setTextColor(30, 60, 114);
-    pdf.setFontSize(12);
-    pdf.setFont('helvetica', 'bold');
-    pdf.text('FICHA DEL CANDIDATO', 15, yPos);
-    yPos += 6;
-    pdf.setDrawColor(42, 82, 152);
-    pdf.setLineWidth(0.5);
-    pdf.line(15, yPos, pageWidth - 15, yPos);
-    yPos += 7;
-
-    pdf.setTextColor(0, 0, 0);
-    pdf.setFontSize(9);
-    pdf.setFont('helvetica', 'normal');
-    pdf.text('Nombre: ' + candidatoSeleccionado.nombre + ' | CC: ' + candidatoSeleccionado.cedula, 15, yPos); yPos += 5;
-    pdf.text('Profesion: ' + candidatoSeleccionado.profesion + ' | Edad: ' + candidatoSeleccionado.edad + ' anos', 15, yPos); yPos += 5;
-    pdf.text('Experiencia: ' + candidatoSeleccionado.experiencia + ' anos | Tel: ' + candidatoSeleccionado.telefono, 15, yPos); yPos += 5;
-    pdf.text('Email: ' + candidatoSeleccionado.correo, 15, yPos); yPos += 5;
-    pdf.setFont('helvetica', 'bold');
-    pdf.text('Puntaje: ' + candidatoSeleccionado.eval.puntajeTotal.toFixed(1) + '/100 | Posicion: #' + posicion + ' de ' + evaluados.length, 15, yPos); yPos += 10;
-
-    if (yPos > 140) { pdf.addPage(); yPos = 15; }
-    pdf.setFontSize(12);
-    pdf.setTextColor(30, 60, 114);
-    pdf.text('CLASIFICACION GENERAL', 15, yPos);
-    yPos += 6;
-
-    const podiumData = evaluados.slice(0, 3);
-    const medals = ['1er Lugar', '2do Lugar', '3er Lugar'];
-    const colors = [[241, 196, 15], [189, 195, 199], [205, 127, 50]];
-    
-    podiumData.forEach((c, i) => {
-      if (yPos > 250) { pdf.addPage(); yPos = 15; }
-      pdf.setFillColor(...colors[i]);
-      pdf.rect(15, yPos, pageWidth - 30, 16, 'F');
-      pdf.setTextColor(255, 255, 255);
-      pdf.setFontSize(9);
-      pdf.setFont('helvetica', 'bold');
-      pdf.text(medals[i] + ': ' + c.nombre + ' - ' + c.eval.puntajeTotal.toFixed(1) + ' pts', 18, yPos + 7);
-      pdf.setFont('helvetica', 'normal');
-      pdf.text(c.profesion + ' | ' + c.experiencia + ' anos exp.', 18, yPos + 13);
-      yPos += 19;
-    });
-
-    if (yPos > 180) { pdf.addPage(); yPos = 15; }
-    pdf.setFontSize(12);
-    pdf.setTextColor(30, 60, 114);
-    pdf.text('EVALUACION POR COMPETENCIA', 15, yPos);
-    yPos += 6;
-
-    const tableData = config.competencias.map((comp, i) => {
-      const calif = candidatoSeleccionado.eval.calificaciones[i];
-      const diff = calif - promedios[i];
-      return [
-        comp.nombre + (comp.critica ? ' (Critica)' : ''),
-        comp.peso + '%',
-        calif + '/5',
-        promedios[i].toFixed(2),
-        (diff >= 0 ? '+' : '') + diff.toFixed(2)
-      ];
-    });
-
-    const diffTotal = candidatoSeleccionado.eval.puntajeTotal - promTotal;
-    tableData.push(['TOTAL', '100%', candidatoSeleccionado.eval.puntajeTotal.toFixed(1), promTotal.toFixed(1), (diffTotal >= 0 ? '+' : '') + diffTotal.toFixed(1)]);
-
-    pdf.autoTable({
-      startY: yPos,
-      head: [['Competencia', 'Peso', 'Candidato', 'Promedio', 'Diferencia']],
-      body: tableData,
-      theme: 'grid',
-      headStyles: { fillColor: [30, 60, 114], textColor: 255, fontStyle: 'bold', fontSize: 8 },
-      bodyStyles: { fontSize: 7 },
-      alternateRowStyles: { fillColor: [248, 250, 252] },
-      margin: { left: 15, right: 15 },
-      styles: { cellPadding: 2, halign: 'center', overflow: 'linebreak' },
-      columnStyles: { 0: { halign: 'left', cellWidth: 60 }, 1: { cellWidth: 15 }, 2: { cellWidth: 18 }, 3: { cellWidth: 20 }, 4: { cellWidth: 20 } }
-    });
-
-    yPos = pdf.lastAutoTable.finalY + 8;
-
-    if (yPos > 200) { pdf.addPage(); yPos = 15; }
-    pdf.setFontSize(12);
-    pdf.setTextColor(30, 60, 114);
-    pdf.text('ANALISIS Y DECISION', 15, yPos);
-    yPos += 6;
-
-    const decision = obtenerDecision(candidatoSeleccionado.eval.puntajeTotal, candidatoSeleccionado.cargo);
-    
-    const criticasBajasPDF = config.competencias.filter((comp, i) => {
-      const umbral = comp.minCritica || 3;
-      return comp.critica && candidatoSeleccionado.eval.calificaciones[i] < umbral;
-    });
-    if (criticasBajasPDF.length > 0) {
-      pdf.setFillColor(243, 156, 18);
-      pdf.rect(15, yPos, pageWidth - 30, 15, 'F');
-      pdf.setTextColor(255, 255, 255);
-      pdf.setFontSize(8);
-      pdf.setFont('helvetica', 'bold');
-      pdf.text('ALERTA: Calificaciones < ' + (criticasBajasPDF[0].minCritica || 3) + ' en competencias criticas', 18, yPos + 7);
-      yPos += 18;
-    }
-
-    const decisionColor = decision.clase === 'decision-hire' ? [39, 174, 96] : decision.clase === 'decision-no' ? [231, 76, 60] : decision.clase === 'decision-reserve' ? [243, 156, 18] : [52, 152, 219];
-    pdf.setFillColor(...decisionColor);
-    pdf.rect(15, yPos, pageWidth - 30, 20, 'F');
-    pdf.setTextColor(255, 255, 255);
+    pdf.setFillColor(10,37,64); pdf.rect(0,0,W,35,'F');
+    pdf.setTextColor(255,255,255); pdf.setFontSize(15); pdf.setFont('helvetica','bold');
+    pdf.text('AVANT, CONSULTORIA DE TALENTO HUMANO', W/2, 14, { align:'center' });
+    pdf.setFontSize(10); pdf.setFont('helvetica','normal');
+    pdf.text('Reporte de Analisis de Perfil', W/2, 22, { align:'center' });
     pdf.setFontSize(8);
-    pdf.setFont('helvetica', 'bold');
-    const decisionText = decision.texto.replace(/[✅👍️❌]/g, '').trim();
-    const decLines = pdf.splitTextToSize(decisionText, pageWidth - 34);
-    pdf.text(decLines, 18, yPos + 7);
-    yPos += 24;
+    pdf.text('Generado: ' + new Date().toLocaleDateString('es-CO', { year:'numeric', month:'long', day:'numeric' }), W/2, 29, { align:'center' });
 
-    pdf.setTextColor(0, 0, 0);
-    pdf.setFontSize(9);
-    pdf.setFont('helvetica', 'normal');
-    
-    const analisis = generarAnalisis(candidatoSeleccionado);
-    pdf.setFont('helvetica', 'bold');
-    pdf.text('Analisis:', 15, yPos); yPos += 5;
-    pdf.setFont('helvetica', 'normal');
-    const analisisLines = pdf.splitTextToSize(analisis, pageWidth - 30);
-    pdf.text(analisisLines, 15, yPos);
-    yPos += analisisLines.length * 5 + 4;
+    let y = 45;
+    pdf.setTextColor(30,60,114); pdf.setFontSize(12); pdf.setFont('helvetica','bold');
+    pdf.text('FICHA DEL CANDIDATO', 15, y); y += 4;
+    pdf.setDrawColor(42,82,152); pdf.line(15, y, W-15, y); y += 7;
+    pdf.setTextColor(0,0,0); pdf.setFontSize(9); pdf.setFont('helvetica','normal');
+    pdf.text('Nombre: ' + sel.nombre + ' | CC: ' + sel.cedula, 15, y); y += 5;
+    pdf.text('Profesion: ' + sel.profesion + ' | Edad: ' + sel.edad + ' anos | Exp: ' + sel.experiencia + ' anos', 15, y); y += 5;
+    pdf.text('Tel: ' + sel.telefono + ' | Email: ' + sel.correo, 15, y); y += 5;
+    pdf.text('Empresa: ' + sel.empresa + ' | Cargo: ' + sel.cargo, 15, y); y += 5;
+    pdf.setFont('helvetica','bold');
+    pdf.text('Perfil aplicado: ' + cfg.nombre, 15, y); y += 5;
+    pdf.text('Puntaje: ' + sel.eval.puntajeTotal.toFixed(1) + '/100 | Posicion: #' + pos + ' de ' + evaluados.length, 15, y); y += 10;
 
-    const fort = obtenerFortalezas(candidatoSeleccionado.eval, candidatoSeleccionado.cargo);
-    pdf.setFont('helvetica', 'bold');
-    pdf.text('Fortalezas:', 15, yPos); yPos += 5;
-    pdf.setFont('helvetica', 'normal');
-    const fortLines = pdf.splitTextToSize(fort, pageWidth - 30);
-    pdf.text(fortLines, 15, yPos);
-    yPos += fortLines.length * 5 + 4;
+    pdf.setFontSize(12); pdf.setTextColor(30,60,114);
+    pdf.text('CLASIFICACION GENERAL', 15, y); y += 6;
+    const cols = [[241,196,15],[189,195,199],[205,127,50]];
+    evaluados.slice(0,3).forEach((c,i) => {
+      if (y > 245) { pdf.addPage(); y = 20; }
+      pdf.setFillColor(cols[i][0],cols[i][1],cols[i][2]); pdf.rect(15,y,W-30,14,'F');
+      pdf.setTextColor(255,255,255); pdf.setFontSize(9); pdf.setFont('helvetica','bold');
+      pdf.text((i+1) + ' Lugar: ' + c.nombre + ' - ' + c.eval.puntajeTotal.toFixed(1) + ' pts', 18, y+6);
+      pdf.setFont('helvetica','normal'); pdf.setFontSize(8);
+      pdf.text(c.profesion + ' | ' + c.experiencia + ' anos exp.', 18, y+11);
+      y += 17;
+    });
 
-    const deb = obtenerDebilidades(candidatoSeleccionado.eval, candidatoSeleccionado.cargo);
-    pdf.setFont('helvetica', 'bold');
-    pdf.text('Areas de mejora:', 15, yPos); yPos += 5;
-    pdf.setFont('helvetica', 'normal');
-    const debLines = pdf.splitTextToSize(deb, pageWidth - 30);
-    pdf.text(debLines, 15, yPos);
+    if (y > 175) { pdf.addPage(); y = 20; }
+    pdf.setFontSize(12); pdf.setTextColor(30,60,114); pdf.setFont('helvetica','bold');
+    pdf.text('EVALUACION POR COMPETENCIA', 15, y); y += 5;
+    const body = cfg.competencias.map((c,i) => {
+      const v = sel.eval.calificaciones[i], d = v - prom[i];
+      return [c.nombre + (c.critica ? ' (Critica)' : ''), c.peso + '%', v + '/5', prom[i].toFixed(2), (d >= 0 ? '+' : '') + d.toFixed(2)];
+    });
+    const dt = sel.eval.puntajeTotal - promTot;
+    body.push(['TOTAL','100%',sel.eval.puntajeTotal.toFixed(1),promTot.toFixed(1),(dt>=0?'+':'')+dt.toFixed(1)]);
+    pdf.autoTable({
+      startY: y, head: [['Competencia','Peso','Candidato','Promedio','Dif.']], body,
+      theme: 'grid', headStyles: { fillColor:[30,60,114], fontSize:8 }, bodyStyles: { fontSize:7 },
+      margin: { left:15, right:15 }, styles: { cellPadding:2, halign:'center', overflow:'linebreak' },
+      columnStyles: { 0:{ halign:'left', cellWidth:70 } }
+    });
+    y = pdf.lastAutoTable.finalY + 8;
 
-    const pageCount = pdf.internal.getNumberOfPages();
-    for (let i = 1; i <= pageCount; i++) {
-      pdf.setPage(i);
-      pdf.setFillColor(10, 37, 64);
-      pdf.rect(0, 264, pageWidth, 15.4, 'F');
-      pdf.setTextColor(255, 255, 255);
-      pdf.setFontSize(8);
-      pdf.text('AVANT, CONSULTORIA DE TALENTO HUMANO', pageWidth / 2, 269, { align: 'center' });
-      pdf.setFontSize(7);
-      pdf.text('Pagina ' + i + ' de ' + pageCount, pageWidth / 2, 275, { align: 'center' });
+    if (y > 200) { pdf.addPage(); y = 20; }
+    pdf.setFontSize(12); pdf.setTextColor(30,60,114); pdf.setFont('helvetica','bold');
+    pdf.text('ANALISIS Y DECISION', 15, y); y += 6;
+    const bajas = cfg.competencias.filter((c,i) => c.critica && sel.eval.calificaciones[i] < (c.minCritica || 3));
+    if (bajas.length) {
+      pdf.setFillColor(243,156,18); pdf.rect(15,y,W-30,12,'F');
+      pdf.setTextColor(255,255,255); pdf.setFontSize(8);
+      pdf.text('ALERTA: competencias criticas bajo el minimo requerido (riesgo alto)', 18, y+7); y += 16;
     }
+    const dec = obtenerDecision(sel.eval.puntajeTotal, sel.cargo);
+    const col = dec.clase === 'decision-hire' ? [39,174,96] : dec.clase === 'decision-no' ? [231,76,60] : dec.clase === 'decision-reserve' ? [243,156,18] : [52,152,219];
+    const dl = pdf.splitTextToSize(dec.texto.replace(/[^\w\s.,;:()\-áéíóúÁÉÍÓÚñÑ%]/g, '').trim(), W-36);
+    pdf.setFillColor(col[0],col[1],col[2]); pdf.rect(15,y,W-30,8+dl.length*4,'F');
+    pdf.setTextColor(255,255,255); pdf.setFontSize(8); pdf.setFont('helvetica','bold');
+    pdf.text(dl, 18, y+6); y += 12 + dl.length*4;
 
-    const nombreArchivo = 'Analisis_' + candidatoSeleccionado.nombre.replace(/\s/g, '_') + '_' + new Date().toISOString().split('T')[0] + '.pdf';
-    pdf.save(nombreArchivo);
+    pdf.setTextColor(0,0,0); pdf.setFontSize(9);
+    const bloques = [['Analisis:', generarAnalisis(sel)], ['Fortalezas:', obtenerFortalezas(sel.eval, sel.cargo)], ['Areas de mejora:', obtenerDebilidades(sel.eval, sel.cargo)]];
+    bloques.forEach(b => {
+      if (y > 240) { pdf.addPage(); y = 20; }
+      pdf.setFont('helvetica','bold'); pdf.text(b[0], 15, y); y += 5;
+      pdf.setFont('helvetica','normal');
+      const ls = pdf.splitTextToSize(b[1], W-30);
+      pdf.text(ls, 15, y); y += ls.length*4.5 + 5;
+    });
+
+    const pages = pdf.internal.getNumberOfPages();
+    for (let i = 1; i <= pages; i++) {
+      pdf.setPage(i); pdf.setFillColor(10,37,64); pdf.rect(0,264,W,16,'F');
+      pdf.setTextColor(255,255,255); pdf.setFontSize(8);
+      pdf.text('AVANT, CONSULTORIA DE TALENTO HUMANO', W/2, 270, { align:'center' });
+      pdf.setFontSize(7); pdf.text('Pagina ' + i + ' de ' + pages, W/2, 275, { align:'center' });
+    }
+    pdf.save('Analisis_' + sel.nombre.replace(/\s+/g,'_') + '_' + new Date().toISOString().split('T')[0] + '.pdf');
     alert('✅ PDF generado exitosamente');
-
-    btn.innerHTML = originalText;
-    btn.disabled = false;
-  } catch (error) {
-    console.error('Error en generarPDF:', error);
-    alert('❌ Error al generar el PDF: ' + error.message);
-    event.target.innerHTML = '📄 Descargar PDF';
-    event.target.disabled = false;
+  } catch (e) {
+    console.error('Error PDF:', e);
+    alert('❌ Error al generar el PDF: ' + e.message);
+  } finally {
+    btn.innerHTML = txt; btn.disabled = false;
   }
 }
 
 // ============ ACCIONES FINALES ============
 function finalizarProceso(nit, cargo) {
-  if (!confirm('¿Confirmar el cierre de esta vacante?')) return;
+  if (!confirm('¿Cerrar esta vacante?')) return;
   const empresa = empresas.find(e => e.nit === nit);
-  const cargoObj = empresa.cargos.find(c => c.nombre === cargo);
-  cargoObj.estado = 'CERRADA';
-  cargoObj.vacantesDisponibles = 0;
-  guardar();
-  alert('✅ Proceso finalizado.');
-  renderEmpresas();
+  const c = empresa.cargos.find(x => x.nombre === cargo);
+  c.estado = 'CERRADA'; c.vacantesDisponibles = 0;
+  guardar(); renderEmpresas();
   document.getElementById('contenidoResultados').innerHTML = '<div class="alert alert-success"><h3>✅ Proceso Finalizado</h3><p>La vacante <strong>' + cargo + '</strong> en <strong>' + empresa.nombre + '</strong> ha sido cerrada.</p></div>';
 }
 
 function reiniciarAnalisis(nit, cargo) {
   if (!confirm('¿Eliminar todos los candidatos y evaluaciones de este cargo?')) return;
   const empresa = empresas.find(e => e.nit === nit);
-  const cargoObj = empresa.cargos.find(c => c.nombre === cargo);
-  candidatos.filter(c => c.nitEmpresa === nit && c.cargo === cargo).forEach(c => delete evaluaciones[c.id]);
-  candidatos = candidatos.filter(c => !(c.nitEmpresa === nit && c.cargo === cargo));
-  cargoObj.vacantesDisponibles = cargoObj.vacantes;
-  delete cargoObj.estado;
-  guardar();
-  alert('🔄 Candidatos eliminados. Vacante restablecida.');
-  renderCandidatos();
-  renderEmpresas();
-  inicializarResultadosCascada();
+  const c = empresa.cargos.find(x => x.nombre === cargo);
+  candidatos.filter(x => x.nitEmpresa === nit && x.cargo === cargo).forEach(x => delete evaluaciones[x.id]);
+  candidatos = candidatos.filter(x => !(x.nitEmpresa === nit && x.cargo === cargo));
+  c.vacantesDisponibles = c.vacantes; delete c.estado;
+  guardar(); renderCandidatos(); renderEmpresas(); inicializarResultadosCascada();
+  alert('🔄 Vacante restablecida para nuevo análisis.');
 }
 
 // ============ INIT ============
